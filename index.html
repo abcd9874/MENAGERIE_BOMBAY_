@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" style="color-scheme: light;"><head><meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<title>호연 / BOMBAY — 캐릭터 프로필</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&amp;family=Space+Mono:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#06120a;--ink:#fff;--soft:#d3dcd5;--mute:#8fa598;--line:#1b2b21;--accent:#00FF00;--ghost:#10261a;--on-accent:#000;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--soft);font:400 16px/1.95 "Pretendard","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.mono{font-family:"Space Mono","Noto Sans KR",monospace;font-size:12.5px;letter-spacing:.22em;line-height:1.6}
+.disp{font-family:"Archivo","Noto Sans KR",sans-serif;font-weight:900;font-stretch:112%;letter-spacing:-.035em;line-height:.98;color:var(--ink)}
+.ac{color:var(--accent)}.m{color:var(--mute)}
+.gh{font-style:normal;color:var(--ghost)}
+.top{display:flex;justify-content:space-between;gap:12px;padding:22px 0}
+.top .r::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:10px}
+.hero{position:relative;isolation:isolate}
+.xl{font-size:clamp(60px,17vw,176px);position:relative;margin:6px 0 16px}
+.xl .gh{position:absolute;right:0;top:-.08em;z-index:-1;font-size:1.05em}
+.sq{display:inline-block;width:.17em;height:.17em;background:var(--accent);margin-left:.05em}
+.cs{border-left:4px solid var(--accent);padding-left:12px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.cs b{font-size:20px;letter-spacing:.02em}
+.ph{display:grid;place-items:center;background:var(--panel);color:var(--mute);font-size:13px;text-align:center;padding:12px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.banner{aspect-ratio:10/7;margin:20px 0 0}
+.wide{aspect-ratio:16/10;margin:0 0 20px}
+.slog{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:26px 0}
+.slog .disp{font-size:clamp(24px,5vw,34px)}
+.slog .r{font-size:13px;letter-spacing:.12em;color:var(--mute)}
+section{position:relative;isolation:isolate;padding:44px 0 14px;border-top:1px solid var(--line)}
+section:first-child{border-top:0;padding-top:8px}
+section .top{padding-top:0}
+.xl2{font-size:clamp(44px,10.5vw,92px);margin:8px 0}
+.sub{margin:0 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.port{position:sticky;top:24px;aspect-ratio:364/640;background:#000}
+@media(max-width:760px){.two{grid-template-columns:1fr}.port{order:-1;position:static}}
+.lab{display:block;color:var(--accent);font:400 11.5px/1.6 "Space Mono","Noto Sans KR",monospace;letter-spacing:.3em;margin:30px 0 10px}
+.nm{font-size:clamp(40px,8vw,60px);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.nm small{font-size:15px;font-weight:400}
+.lead{font-size:17px;margin:12px 0 0}
+dl{margin:0;border-top:1px solid var(--line)}
+.r2{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute);font-size:15px}
+dd{margin:0;text-align:right;font:800 15px/1.6 "Archivo","Noto Sans KR",sans-serif;color:var(--ink)}
+dd.e{color:var(--mute);font-weight:400}
+.sp .r2{grid-template-columns:minmax(110px,265px) 1fr}
+.sp dt{font:400 12.5px/1.9 "Space Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+.sp dd{text-align:left}
+.chip{display:inline-block;border-left:4px solid var(--accent);background:#07170d;color:var(--ink);padding:10px 16px;margin:22px 0 0}
+.mini{display:flex;justify-content:space-between;gap:12px;color:var(--mute);border-top:1px solid var(--line);margin-top:26px;padding:12px 0}
+.sh{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:end;margin:0 0 24px}
+.sh .no{grid-row:1/3;color:var(--accent);font-size:44px;line-height:1}
+.sh .lb{grid-column:2;margin-bottom:4px}
+.sh h2{grid-column:2;margin:0;font-size:clamp(28px,6vw,46px);padding-bottom:4px}
+.gn{position:absolute;right:0;top:-10px;font-size:clamp(70px,14vw,120px);z-index:-1}
+p{margin:0 0 18px}
+.q{background:var(--panel);border-left:4px solid var(--accent);padding:22px 24px;margin:26px 0}
+.q .lab{margin:0 0 12px}
+.qt{font-size:clamp(20px,3.8vw,28px);line-height:1.3;letter-spacing:-.01em;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);padding:16px 18px;line-height:1.7}
+.card .lab{margin:0 0 8px;font-size:11px}
+.card b{display:block;font:900 17px/1.3 "Archivo","Noto Sans KR",sans-serif;font-stretch:112%;color:var(--ink);text-transform:uppercase}
+.card span.d{display:block;color:var(--mute);font-size:13.5px;margin-top:6px}
+.cards.tp .card{border:0;border-top:3px solid var(--accent);background:var(--panel)}
+.cards.tp .lab{color:var(--mute)}
+.hl{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);background:var(--panel);padding:26px 28px;margin:0 0 26px}
+.hl .lab{margin:0 0 16px}
+.big{font-size:clamp(44px,11vw,92px);margin-bottom:14px}
+.big span{display:block}
+.hl .gn{top:-6px;right:10px}
+.pol{border:1px solid #1e3a27;background:var(--panel);padding:22px 24px;margin:24px 0}
+.pol .lab{margin:0 0 8px}
+.pol .disp{font-size:26px;margin-bottom:8px}
+.li{display:grid;grid-template-columns:56px 1fr;gap:6px;padding:18px 0;border-bottom:1px solid var(--line);line-height:1.7}
+.li .n{color:var(--accent);font:900 28px/1.1 "Archivo",sans-serif}
+.li b{display:block;font:800 15px/1.5 "Archivo","Noto Sans KR",sans-serif;letter-spacing:.14em;color:var(--ink);text-transform:uppercase}
+.li span.d{color:var(--mute);font-size:14.5px}
+.note{background:var(--panel);border-left:4px solid var(--accent);padding:20px 24px;margin:24px 0}
+.note .lab{margin:0 0 8px}
+.note .disp{font-size:22px;margin-bottom:6px}
+.note p{margin:0;color:var(--mute);font-size:14.5px}
+.huge{font-size:clamp(30px,8.4vw,88px);margin-top:48px;white-space:nowrap}
+@media(max-width:600px){.huge{white-space:normal}}
+.end{text-align:center;color:var(--mute);padding:16px 0 32px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[data-k]{white-space:pre-wrap}
+.ph{position:relative;overflow:hidden}
+.ph img{position:absolute;inset:0}
+.ph.has .phl{display:none}
+.imgtools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;z-index:2}
+.editing [data-k]{outline:1px dashed var(--accent);outline-offset:3px;cursor:text;min-height:1em}
+.editing [data-k]:focus{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.ebar{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;z-index:20;background:var(--panel);border:1px solid var(--line);padding:8px 10px;font-size:13px}
+.ebar button,.imgtools button{font:inherit;font-size:13px;font-weight:700;background:var(--accent);color:var(--on-accent);border:0;padding:6px 12px;cursor:pointer}
+.ebar button.sub2{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ebar button:disabled{opacity:.5;cursor:default}
+.ebar{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px)}
+</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head><body class="">
+<header class="hero wrap">
+<div class="top mono"><span class="l ac" data-k="t001">FILE 15 / ACTIVE FIELD OPERATOR</span><span class="r ac" data-k="t002">OPERATIONAL</span></div>
+<h1 class="disp xl"><span data-k="t003" style="zoom: 0.9;">HOYEON</span><span class="sq"></span><i class="gh">01</i></h1>
+<div class="cs"><b class="disp" data-k="t004">BOMBAY</b><span class="mono m" data-k="t005">RIFLEMAN / ASSAULT ENTRY</span></div>
+<div class="ph banner" data-i="i1"><span class="phl">배너 일러스트 자리</span></div>
+<div class="slog"><div class="disp"><span data-k="t006">GOOD SKILLS.</span><span class="ac" data-k="t007"> BAD ATTITUDE.</span></div><span class="r" data-k="t008">대한민국 충청북도 출신 /  메나제리 4년 차</span></div>
+</header>
+<main class="wrap">
+<section>
+<div class="top mono"><span class="ac" data-k="t009">01 / 요원 정보</span><span class="m" data-k="t010">MENAGERIE // 2049</span></div>
+<h2 class="disp xl2"><span data-k="t011" style="zoom: 0.9;">FIELD</span> <span class="ac" data-k="t012" style="zoom: 0.9;">OPERATOR.</span></h2>
+<p class="mono m sub" data-k="t013">인사 분류 / 현역 계약 요원</p>
+<div class="two"><div>
+<span class="lab" data-k="t014">기본 소개 / 001</span>
+<div class="nm disp"><span data-k="t015">호연</span><small class="mono m" data-k="t016">/ BOMBAY</small></div>
+<p class="lead" data-k="t017">메나제리 4년차 돌격수. 늘 과묵하고 무뚝뚝하지만 화를 낼 때는 참지 않는다. 작전 때는 늘 먼저 나서는 편.</p>
+<span class="lab" data-k="t018">신상 정보 / 002</span>
+<dl><div class="r2"><dt data-k="t019">이름</dt><dd data-k="t020">호연 (Ho Yeon)</dd></div><div class="r2"><dt data-k="t021">국적</dt><dd data-k="t022">대한민국</dd></div><div class="r2"><dt data-k="t023">성별</dt><dd data-k="t024">여성</dd></div><div class="r2"><dt data-k="t025">나이</dt><dd data-k="t026">33세</dd></div><div class="r2"><dt data-k="t027">생일</dt><dd data-k="t028" class="">9월 14일</dd></div><div class="r2"><dt data-k="t029">혈액형</dt><dd data-k="t030" class="">A형</dd></div><div class="r2"><dt data-k="t031">신장</dt><dd data-k="t032" class="">183cm</dd></div><div class="r2"><dt data-k="t033">종족</dt><dd data-k="t034" class="">인간</dd></div></dl>
+<span class="lab" data-k="t035">소속 및 임무 / 003</span>
+<dl><div class="r2"><dt data-k="t036">소속</dt><dd data-k="t037">메나제리</dd></div><div class="r2"><dt data-k="t038">콜사인</dt><dd data-k="t039">BOMBAY</dd></div><div class="r2"><dt data-k="t040">직책</dt><dd data-k="t041">소총수 / 돌파·선두 진입</dd></div><div class="r2"><dt data-k="t042">전문</dt><dd data-k="t043">근접 돌격 / 육탄전</dd></div><div class="r2"><dt data-k="t044">출신</dt><dd data-k="t045" class="">충청북도, 대한민국</dd></div></dl>
+<div class="chip mono" data-k="t046">활동 중 / 인간</div>
+</div>
+<div class="ph port" data-i="i2"><span class="phl">프로필 일러스트 자리</span></div></div>
+<div class="mini mono"><span data-k="t047">메리디안 / 인사 관리</span><span data-k="t048">4년 차 / 지휘 자격 있음</span></div>
+</section>
+<section><div class="sh"><span class="no disp">02</span><span class="lb mono ac" data-k="t049">성격 / 행동 특성</span><h2 class="disp" data-k="t050" style="zoom: 0.8;">It's hard not to upset her.</h2><span class="gn disp gh">02</span></div>
+<p data-k="t051">다혈질. 거기다 성질까지 더럽다. 평소에는 매사에 무덤덤하고 말을 아끼는 편이지만, 자신의 심기를 건드리는 일이 생긴다면 몸이든 입이든 움직이고 본다. 다혈질이라 특히 메나제리 기지 내에서는 무덤덤하고 말을 아끼는 모습을 보기는 힘들다. 기본적으로 입이 험하다. 심기가 불편하면 지나가는 대원의 정강이를 군홧발로 까기도 하고, 욕을 하는 등 화풀이를 하기도 한다. 싸움 솜씨만큼은 누구도 흠잡지 못하지만, 성격에 대해서는 하나같이 혀를 내두른다. 자기도 성격이 더럽다는 건 알고있다. 그런 면모를 보이지 않는 유일한 상대는 제 친오빠.</p>
+<p data-k="t052">이런 여자도 조금의 인간성은 있다. 말로는 꺼지라거나 그냥 뒤지라는 등 험한 말을 내뱉고는 하지만 제 나름대로 챙기는 모습을 보이기도 한다. 의외로 정도 있는 편. 친해지는 건 힘들지만 친해진다면 장난도 받아주고, 자신이 장난을 치기도 하는 모습을 보여준다. 콜사인이 BOMBAY인 이유가 있다. 보통 콜사인을 특정 동물의 품종으로 하는 경우는 없지만 이 성격에 봄베이 고양이가 아니면 안 된다나 뭐라나.</p>
+<div class="q"><span class="lab" data-k="t053">BEHAVIORAL NOTE / 001</span><div class="qt disp" data-k="t054" style="zoom: 0.9;">“What d'you want me to do, huh? Piss off before I beat the crap out of you.”</div><div class="qt disp ac" data-k="t055" style="zoom: 0.9;">“나보고 어쩌라고. 줘패버리기 전에 꺼져.”</div></div>
+<div class="cards"><div class="card"><span class="lab" data-k="t056">01 / TRAIT</span><b data-k="t057" style="zoom: 0.8;">IT'S STRAIGHTFORWARD</b><span class="d" data-k="t058" style="">돌리는 거 없이 직설적으로 말한다. 그래도 감추는 법은 안다. </span></div><div class="card"><span class="lab" data-k="t059">02 / TRAIT</span><b data-k="t060" style="zoom: 0.8;">DO MY PART</b><span class="d" data-k="t061">욕은 실컷 해도 제 할 일은 다 한다. </span></div><div class="card"><span class="lab" data-k="t062">03 / TRAIT</span><b data-k="t063" style="zoom: 0.8;">I DON'T KNOW EITHER</b><span class="d" data-k="t064">신경 쓰는 사람에게는 무자각적으로 호의를 베풀곤 한다. </span></div></div>
+</section>
+<section><div class="sh"><span class="no disp">03</span><span class="lb mono ac" data-k="t065">전장 행동 / 전투 특성</span><h2 class="disp" data-k="t066" style="zoom: 0.8;">CLEAR.</h2><span class="gn disp gh">03</span></div>
+<div class="hl"><span class="lab" data-k="t067">전투 유형 / 돌파·선두 진입</span><div class="big disp"><span data-k="t068" style="zoom: 0.7;">IT'S EXTREME. </span><span data-k="t069"></span><span class="ac" data-k="t070" style="zoom: 0.7;">BUT IT'S ACCURATE. </span></div><span class="mono m" data-k="t071">인간 / 소총수 </span><span class="gn disp gh">03</span></div>
+<p data-k="t072">카카포가 문을 열면 그 뒤를 따라 먼저 진입해 적들을 처리한다. 위급 상황이 아닌 이상 뒤로 빠지는 법을 모르는 여자다. 가끔씩은 적과 가까이 붙어 단검을 쓰거나 맨몸으로 싸움을 하곤 한다. 과격하고 무모해 보이기도 하지만 상황 판단은 빠르며, 지는 법이 없다.</p>
+<p data-k="t073">개조, 의체 하나 없는 순도 100%의 인간으로 움직임은 누구보다 자유롭지만 다치기 쉽고, 고통도 그대로다. 하지만 임무 완수를 위해서는 위험 쯤은 감수한다. 웬만한 성인 남성 못지않은 덩치와 힘을 가지고 있으며, 그 몸과 힘을 쓰는 법은 누구보다 잘 안다. 냉혈한 같아도 동료를 버리지는 않는다.</p>
+<dl class="sp"><div class="r2"><dt data-k="t074">PRIMARY ROLE</dt><dd data-k="t075">ASSAULTER  / 돌격 </dd></div><div class="r2"><dt data-k="t076">SPECIALTY 01</dt><dd data-k="t077">ASSAULT ENTRY / 선두 진입 </dd></div><div class="r2"><dt data-k="t078">SPECIALTY 02</dt><dd data-k="t079">CLOSE QUARTERS / 근접 전투</dd></div><div class="r2"><dt data-k="t080">ENGAGEMENT</dt><dd data-k="t081">돌파 · 소탕 · 진입 확보</dd></div><div class="r2"><dt data-k="t082">RESTRAINT</dt><dd data-k="t083">인간 / 과격한 방식</dd></div></dl>
+<div class="pol"><span class="lab" data-k="t084">ENTRY POLICY / ASSAULT ENTRY</span><div class="disp" data-k="t085">WIPE THEM OUT.</div><p data-k="t086">작전마다 필요한 장비들을 챙긴다. 하지만 허리춤에서 컴뱃 나이프는 절대 빼놓지 않는다. 그외 장비에는 집착하지 않으며, 정비와 기능 점검은 꼼꼼히 한다.</p></div>
+</section>
+<section><div class="sh"><span class="no disp">04</span><span class="lb mono ac" data-k="t087">출신 / 대한민국 충청북도</span><h2 class="disp" data-k="t088" style="zoom: 0.8;">I'M BUSY WITH WORK.</h2><span class="gn disp gh">04</span></div>
+<div class="ph wide" data-i="i3"><span class="phl">배경 일러스트 자리</span></div>
+<p data-k="t089">어릴 때부터 머리보다는 몸 쓰는 것에 재능이 있었다. 태권도 선수를 준비하며 운동을 꾸준히 해왔다. 집안이 그렇게 유복하지는 않았지만 책임감 있는 아버지, 다정한 어머니, 자신을 끔찍이도 아끼는 오빠까지, 화목한 가정을 가지고 있었다. 그러다 17살 때 부모님이 교통사고로 사망하게 되며 오빠와 단 둘이 지내게 된다. 자신보다 6살 많은 오빠가 군대에 다녀오고 명문 대학교에 재학 중인 상황에서 돈이 물같이 빠져나가며 점점 불안감을 느끼기 시작했다. 그러다 하루 먹고 입는 것도 아까워질 지경에 이르자 입시와 선수 생활은 포기하고 본격적으로 온갖 아르바이트와 일들을 하게 된다. 물론 오빠도 악착같이 돈을 벌고 자신이 호연을 책임지려 했지만 이미 한 번 결정한 마음을 돌릴 수는 없었다.</p>
+<p data-k="t090">2045년. 온갖 일들을 악착같이 해오다 이내 메나제리에 발을 들이게 된다. 오빠는 대학교를 졸업한 지 한참이었고, 이미 대기업에서 뛰어난 실적을 내며 승승장구하고 있는 상황이었지만 그래도 부족하다 느꼈던 탓이었다. 오빠는 늘 걱정하지만 괜찮다는 말로 넘기곤 한다.</p>
+<div class="cards tp"><div class="card"><span class="lab" data-k="t091">01 / ORIGIN</span><b data-k="t092" style="zoom: 0.9;">CHUNGCHEONGBUK-DO</b></div><div class="card"><span class="lab" data-k="t093">02 / WORKER</span><b data-k="t094" style="zoom: 0.9;">HIGH SCHOOL STUDENT </b></div><div class="card"><span class="lab" data-k="t095">03 / CONTRACT</span><b data-k="t096" style="zoom: 0.9;">MENAGERIE</b></div></div>
+</section>
+<section><div class="sh"><span class="no disp">05</span><span class="lb mono ac" data-k="t097">기지 생활 / 개인 습관</span><h2 class="disp" data-k="t098" style="zoom: 0.8;">MUST NOT TOUCH IT CARELESSLY.</h2><span class="gn disp gh">05</span></div>
+<div class="li"><span class="n">01</span><div><b data-k="t099">HEAVY SMOKER</b><span class="d" data-k="t100">하루에 반갑, 스트레스를 받을 때는 한 갑도 더 태운다. 만약 보이지 않는다면 대부분 밖에서 담배를 피우고 있다. </span></div></div><div class="li"><span class="n">02</span><div><b data-k="t101">HONESTY</b><span class="d" data-k="t102">도박을 그리 즐기지는 않는다. 가끔씩 재러나 키노에게 이끌려 한두 판 심심풀이로 하지만 판돈은 거의 걸지 않는다. 심심풀이인 마당에 속임수는 쓰지 않고, 눈치와 포커페이스는 뛰어난 편. 도박보다는 인터넷 게임에 더 관심 있어한다.</span></div></div><div class="li"><span class="n">03</span><div><b data-k="t103">THE THIEF CAT</b><span class="d" data-k="t104">남들에게는 숨기지만 단 것을 좋아한다. 트레일러에 있는 서랍장에는 사탕과 초콜릿이 가득하고 주머니에도 여분을 지니고 다니곤 한다. 가끔씩 기지 내에서 봄베이가 단 걸 먹고 말랑해진 것을 봤다는 소문이 돌곤 한다.</span></div></div><div class="li"><span class="n">04</span><div><b data-k="t105">VIRGIN</b><span class="d" data-k="t106">어릴 때부터 악착같이 일하느라 연애 경험이 적다. 성관계는 한 번도 안 해봤으며, 관심도 없다. 남들이 하룻밤 상대를 찾으러 갈 때 혼자서 라디오를 듣거나 게임을 한다.</span></div></div>
+</section>
+<section><div class="sh"><span class="no disp">06</span><span class="lb mono ac" data-k="t107">개인 생활 공간 / 트레일러</span><h2 class="disp" data-k="t108" style="zoom: 0.8;">HOYEON'S TRAILER.</h2><span class="gn disp gh">06</span></div>
+<div class="ph wide" data-i="i4"><span class="phl">개인 공간 일러스트 자리</span></div>
+<p data-k="t109">호연의 트레일러는 깔끔하다. 정리정돈을 잘 한다기 보다는 물건이 많지 않아서 깔끔한 것에 가깝다. 옷은 옷장에, 생필품은 서랍장에. 그게 끝이다. 딱 인간다운 생활을 한다. 그래도 오빠가 보낸 소포와 편지는 고이 모셔둔다. 밤에는 대부분 트레일러에 박혀있으며, 누군가 찾아와도 문을 잘 열어주지 않는다. 상대가 포기하지 않으면 미간을 잔뜩 찌푸린 채 문을 연다.</p>
+<div class="note"><span class="lab" data-k="t110">PRIVATE SPACE / HOYEON</span><div class="disp" data-k="t111">DO NOT TOUCH.</div><p data-k="t112">문은 항상 잠겨 있다. 문을 두드려도 답은 없으며 안에 있는지 없는지 구분법은 가끔씩 들리는 라디오 소리와 침대 시트가 부스럭거리는 소리의 유무다. 문을 여러번 두드리면 열어줄 때도 있지만 한 대 맞을 각오는 해야한다.</p></div>
+</section>
+<div class="disp huge"><span data-k="t113" style="zoom: 0.5;">SHUT THE FUCK UP,</span> <span class="ac" data-k="t114" style="zoom: 0.5;">EVERYONE.</span></div>
+<div class="end mono" data-k="t115">호연 / BOMBAY / 기록 종료</div>
+</main>
+<script id="state" type="application/json">{"t":{"t001":"FILE 15 / ACTIVE FIELD OPERATOR","t002":"OPERATIONAL","t003":"HOYEON","t004":"BOMBAY","t005":"RIFLEMAN / ASSAULT ENTRY","t006":"GOOD SKILLS.","t007":" BAD ATTITUDE.","t008":"대한민국 충청북도 출신 /  메나제리 4년 차","t009":"01 / 요원 정보","t010":"MENAGERIE // 2049","t011":"FIELD","t012":"OPERATOR.","t013":"인사 분류 / 현역 계약 요원","t014":"기본 소개 / 001","t015":"호연","t016":"/ BOMBAY","t017":"메나제리 4년차 돌격수. 늘 과묵하고 무뚝뚝하지만 화를 낼 때는 참지 않는다. 작전 때는 늘 먼저 나서는 편.","t018":"신상 정보 / 002","t019":"이름","t020":"호연 (Ho Yeon)","t021":"국적","t022":"대한민국","t023":"성별","t024":"여성","t025":"나이","t026":"33세","t027":"생일","t028":"9월 14일","t029":"혈액형","t030":"A형","t031":"신장","t032":"183cm","t033":"종족","t034":"인간","t035":"소속 및 임무 / 003","t036":"소속","t037":"메나제리","t038":"콜사인","t039":"BOMBAY","t040":"직책","t041":"소총수 / 돌파·선두 진입","t042":"전문","t043":"근접 돌격 / 육탄전","t044":"출신","t045":"충청북도, 대한민국","t046":"활동 중 / 인간","t047":"메리디안 / 인사 관리","t048":"4년 차 / 지휘 자격 있음","t049":"성격 / 행동 특성","t050":"It's hard not to upset her.","t051":"다혈질. 거기다 성질까지 더럽다. 평소에는 매사에 무덤덤하고 말을 아끼는 편이지만, 자신의 심기를 건드리는 일이 생긴다면 몸이든 입이든 움직이고 본다. 다혈질이라 특히 메나제리 기지 내에서는 무덤덤하고 말을 아끼는 모습을 보기는 힘들다. 기본적으로 입이 험하다. 심기가 불편하면 지나가는 대원의 정강이를 군홧발로 까기도 하고, 욕을 하는 등 화풀이를 하기도 한다. 싸움 솜씨만큼은 누구도 흠잡지 못하지만, 성격에 대해서는 하나같이 혀를 내두른다. 자기도 성격이 더럽다는 건 알고있다. 그런 면모를 보이지 않는 유일한 상대는 제 친오빠.","t052":"이런 여자도 조금의 인간성은 있다. 말로는 꺼지라거나 그냥 뒤지라는 등 험한 말을 내뱉고는 하지만 제 나름대로 챙기는 모습을 보이기도 한다. 의외로 정도 있는 편. 친해지는 건 힘들지만 친해진다면 장난도 받아주고, 자신이 장난을 치기도 하는 모습을 보여준다. 콜사인이 BOMBAY인 이유가 있다. 보통 콜사인을 특정 동물의 품종으로 하는 경우는 없지만 이 성격에 봄베이 고양이가 아니면 안 된다나 뭐라나.","t053":"BEHAVIORAL NOTE / 001","t054":"“What d'you want me to do, huh? Piss off before I beat the crap out of you.”","t055":"“나보고 어쩌라고. 줘패버리기 전에 꺼져.”","t056":"01 / TRAIT","t057":"IT'S STRAIGHTFORWARD","t058":"돌리는 거 없이 직설적으로 말한다. 그래도 감추는 법은 안다. ","t059":"02 / TRAIT","t060":"DO MY PART","t061":"욕은 실컷 해도 제 할 일은 다 한다. ","t062":"03 / TRAIT","t063":"I DON'T KNOW EITHER","t064":"신경 쓰는 사람에게는 무자각적으로 호의를 베풀곤 한다. ","t065":"전장 행동 / 전투 특성","t066":"CLEAR.","t067":"전투 유형 / 돌파·선두 진입","t068":"IT'S EXTREME. ","t069":"","t070":"BUT IT'S ACCURATE. ","t071":"인간 / 소총수 ","t072":"카카포가 문을 열면 그 뒤를 따라 먼저 진입해 적들을 처리한다. 위급 상황이 아닌 이상 뒤로 빠지는 법을 모르는 여자다. 가끔씩은 적과 가까이 붙어 단검을 쓰거나 맨몸으로 싸움을 하곤 한다. 과격하고 무모해 보이기도 하지만 상황 판단은 빠르며, 지는 법이 없다.","t073":"개조, 의체 하나 없는 순도 100%의 인간으로 움직임은 누구보다 자유롭지만 다치기 쉽고, 고통도 그대로다. 하지만 임무 완수를 위해서는 위험 쯤은 감수한다. 웬만한 성인 남성 못지않은 덩치와 힘을 가지고 있으며, 그 몸과 힘을 쓰는 법은 누구보다 잘 안다. 냉혈한 같아도 동료를 버리지는 않는다.","t074":"PRIMARY ROLE","t075":"ASSAULTER  / 돌격 ","t076":"SPECIALTY 01","t077":"ASSAULT ENTRY / 선두 진입 ","t078":"SPECIALTY 02","t079":"CLOSE QUARTERS / 근접 전투","t080":"ENGAGEMENT","t081":"돌파 · 소탕 · 진입 확보","t082":"RESTRAINT","t083":"인간 / 과격한 방식","t084":"ENTRY POLICY / ASSAULT ENTRY","t085":"WIPE THEM OUT.","t086":"작전마다 필요한 장비들을 챙긴다. 하지만 허리춤에서 컴뱃 나이프는 절대 빼놓지 않는다. 그외 장비에는 집착하지 않으며, 정비와 기능 점검은 꼼꼼히 한다.","t087":"출신 / 대한민국 충청북도","t088":"I'M BUSY WITH WORK.","t089":"어릴 때부터 머리보다는 몸 쓰는 것에 재능이 있었다. 태권도 선수를 준비하며 운동을 꾸준히 해왔다. 집안이 그렇게 유복하지는 않았지만 책임감 있는 아버지, 다정한 어머니, 자신을 끔찍이도 아끼는 오빠까지, 화목한 가정을 가지고 있었다. 그러다 17살 때 부모님이 교통사고로 사망하게 되며 오빠와 단 둘이 지내게 된다. 자신보다 6살 많은 오빠가 군대에 다녀오고 명문 대학교에 재학 중인 상황에서 돈이 물같이 빠져나가며 점점 불안감을 느끼기 시작했다. 그러다 하루 먹고 입는 것도 아까워질 지경에 이르자 입시와 선수 생활은 포기하고 본격적으로 온갖 아르바이트와 일들을 하게 된다. 물론 오빠도 악착같이 돈을 벌고 자신이 호연을 책임지려 했지만 이미 한 번 결정한 마음을 돌릴 수는 없었다.","t090":"2045년. 온갖 일들을 악착같이 해오다 이내 메나제리에 발을 들이게 된다. 오빠는 대학교를 졸업한 지 한참이었고, 이미 대기업에서 뛰어난 실적을 내며 승승장구하고 있는 상황이었지만 그래도 부족하다 느꼈던 탓이었다. 오빠는 늘 걱정하지만 괜찮다는 말로 넘기곤 한다.","t091":"01 / ORIGIN","t092":"CHUNGCHEONGBUK-DO","t093":"02 / WORKER","t094":"HIGH SCHOOL STUDENT ","t095":"03 / CONTRACT","t096":"MENAGERIE","t097":"기지 생활 / 개인 습관","t098":"MUST NOT TOUCH IT CARELESSLY.","t099":"HEAVY SMOKER","t100":"하루에 반갑, 스트레스를 받을 때는 한 갑도 더 태운다. 만약 보이지 않는다면 대부분 밖에서 담배를 피우고 있다. ","t101":"HONESTY","t102":"도박을 그리 즐기지는 않는다. 가끔씩 재러나 키노에게 이끌려 한두 판 심심풀이로 하지만 판돈은 거의 걸지 않는다. 심심풀이인 마당에 속임수는 쓰지 않고, 눈치와 포커페이스는 뛰어난 편. 도박보다는 인터넷 게임에 더 관심 있어한다.","t103":"THE THIEF CAT","t104":"남들에게는 숨기지만 단 것을 좋아한다. 트레일러에 있는 서랍장에는 사탕과 초콜릿이 가득하고 주머니에도 여분을 지니고 다니곤 한다. 가끔씩 기지 내에서 봄베이가 단 걸 먹고 말랑해진 것을 봤다는 소문이 돌곤 한다.","t105":"VIRGIN","t106":"어릴 때부터 악착같이 일하느라 연애 경험이 적다. 성관계는 한 번도 안 해봤으며, 관심도 없다. 남들이 하룻밤 상대를 찾으러 갈 때 혼자서 라디오를 듣거나 게임을 한다.","t107":"개인 생활 공간 / 트레일러","t108":"HOYEON'S TRAILER.","t109":"호연의 트레일러는 깔끔하다. 정리정돈을 잘 한다기 보다는 물건이 많지 않아서 깔끔한 것에 가깝다. 옷은 옷장에, 생필품은 서랍장에. 그게 끝이다. 딱 인간다운 생활을 한다. 그래도 오빠가 보낸 소포와 편지는 고이 모셔둔다. 밤에는 대부분 트레일러에 박혀있으며, 누군가 찾아와도 문을 잘 열어주지 않는다. 상대가 포기하지 않으면 미간을 잔뜩 찌푸린 채 문을 연다.","t110":"PRIVATE SPACE / HOYEON","t111":"DO NOT TOUCH.","t112":"문은 항상 잠겨 있다. 문을 두드려도 답은 없으며 안에 있는지 없는지 구분법은 가끔씩 들리는 라디오 소리와 침대 시트가 부스럭거리는 소리의 유무다. 문을 여러번 두드리면 열어줄 때도 있지만 한 대 맞을 각오는 해야한다.","t113":"SHUT THE FUCK UP,","t114":"EVERYONE.","t115":"호연 / BOMBAY / 기록 종료"},"i":{},"z":{"t003":0.9,"t011":0.9,"t012":0.9,"t054":0.9,"t055":0.9,"t057":0.8,"t060":0.8,"t063":0.8,"t068":0.7,"t070":0.7,"t092":0.9,"t094":0.9,"t096":0.9,"t098":0.8,"t114":0.5,"t113":0.5,"t088":0.8,"t066":0.8,"t050":0.8,"t108":0.8}}</script>
+<script>
+(function(){
+var el=document.getElementById('state'),S={};
+try{S=JSON.parse(el.textContent)||{}}catch(e){}
+S.t=S.t||{};S.i=S.i||{};S.z=S.z||{};
+function okUrl(u){return typeof u==='string'&&(u.indexOf('/_blob/')===0||u.indexOf('https://')===0)}
+function mark(e){if(e.tagName==='DD')e.classList.toggle('e',e.textContent.trim()==='미입력')}
+function setImg(box,url){
+  var old=box.querySelector('img');if(old)old.remove();
+  var has=okUrl(url);box.classList.toggle('has',has);
+  if(has){var im=document.createElement('img');im.src=url;im.alt='';box.appendChild(im)}
+}
+document.querySelectorAll('[data-k]').forEach(function(e){var v=S.t[e.dataset.k];if(typeof v==='string')e.textContent=v;mark(e);var z=S.z[e.dataset.k];if(typeof z==='number'&&z>0.4&&z<4)e.style.zoom=z});
+document.querySelectorAll('[data-i]').forEach(function(b){setImg(b,S.i[b.dataset.i])});
+
+function btn(t,c){var b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;return b}
+var PT=(function(){var d=document.createElement('div');try{d.contentEditable='plaintext-only'}catch(e){}return d.contentEditable==='plaintext-only'})();
+
+function build(art,assets){
+  var bar=document.createElement('div');bar.className='ebar';bar.setAttribute('data-ui','');
+  var msg=document.createElement('span');
+  var bEdit=btn('페이지 편집'),bSave=btn('저장'),bCancel=btn('취소','sub2'),bMinus=btn('글씨 −','sub2'),bPlus=btn('글씨 +','sub2'),bReset=btn('기본 크기','sub2');
+  bSave.hidden=bCancel.hidden=bMinus.hidden=bPlus.hidden=bReset.hidden=true;
+  bar.append(msg,bMinus,bPlus,bReset,bEdit,bSave,bCancel);document.body.appendChild(bar);
+
+  document.addEventListener('keydown',function(ev){
+    var t=ev.target;
+    if(ev.key==='Enter'&&document.body.classList.contains('editing')&&t.dataset&&t.dataset.k!==undefined&&t.tagName!=='P')ev.preventDefault();
+  });
+  document.addEventListener('paste',function(ev){
+    var t=ev.target;
+    if(document.body.classList.contains('editing')&&t.dataset&&t.dataset.k!==undefined){
+      ev.preventDefault();
+      var tx=(ev.clipboardData||window.clipboardData).getData('text/plain');
+      if(t.tagName!=='P')tx=tx.replace(/\s*\n\s*/g,' ');
+      document.execCommand('insertText',false,tx);
+    }
+  });
+  document.addEventListener('input',function(ev){if(ev.target.dataset&&ev.target.dataset.k!==undefined)mark(ev.target)});
+
+  function pickFile(cb){
+    var i=document.createElement('input');i.type='file';i.accept='image/*';
+    i.onchange=function(){if(i.files&&i.files[0])cb(i.files[0])};i.click();
+  }
+  var cur=null;
+  document.addEventListener('focusin',function(ev){var t=ev.target;if(t.dataset&&t.dataset.k!==undefined&&document.body.classList.contains('editing')){cur=t;msg.textContent='크기 '+Math.round((parseFloat(t.style.zoom)||1)*100)+'%'}});
+  function size(d){
+    if(!cur){msg.textContent='크기를 바꿀 글자를 먼저 눌러 주세요';return}
+    var m=d===0?1:Math.min(3,Math.max(0.5,Math.round(((parseFloat(cur.style.zoom)||1)+d)*100)/100));
+    if(m===1){cur.style.removeProperty('zoom');delete S.z[cur.dataset.k]}else{cur.style.zoom=m;S.z[cur.dataset.k]=m}
+    msg.textContent='크기 '+Math.round(m*100)+'%';
+  }
+  [bMinus,bPlus,bReset].forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault()})});
+  bMinus.onclick=function(){size(-0.1)};bPlus.onclick=function(){size(0.1)};bReset.onclick=function(){size(0)};
+  bEdit.onclick=function(){
+    document.body.classList.add('editing');
+    document.querySelectorAll('[data-k]').forEach(function(e){e.contentEditable=PT?'plaintext-only':'true'});
+    if(assets)document.querySelectorAll('[data-i]').forEach(function(box){
+      var w=document.createElement('div');w.className='imgtools';w.setAttribute('data-ui','');
+      var pick=btn(box.classList.contains('has')?'이미지 변경':'이미지 올리기'),del=btn('삭제');
+      pick.onclick=function(){pickFile(async function(f){
+        msg.textContent='이미지 올리는 중…';
+        try{var r=await assets.upload(f);S.i[box.dataset.i]=r.url;setImg(box,r.url);pick.textContent='이미지 변경';msg.textContent='글을 눌러 바로 수정하세요'}
+        catch(e){msg.textContent='이미지를 올리지 못했어요.'}
+      })};
+      del.onclick=function(){delete S.i[box.dataset.i];setImg(box,null);pick.textContent='이미지 올리기'};
+      w.append(pick,del);box.appendChild(w);
+    });
+    bEdit.hidden=true;bSave.hidden=bCancel.hidden=bMinus.hidden=bPlus.hidden=bReset.hidden=false;msg.textContent='글을 눌러 바로 수정하세요';
+  };
+  bCancel.onclick=function(){location.reload()};
+  bSave.onclick=async function(){
+    bSave.disabled=true;msg.textContent='저장 중…';
+    document.querySelectorAll('[data-k]').forEach(function(e){S.t[e.dataset.k]=e.innerText.replace(/\n+$/,'')});
+    var c=document.documentElement.cloneNode(true);
+    c.querySelectorAll('[data-ui]').forEach(function(n){n.remove()});
+    c.querySelectorAll('[contenteditable]').forEach(function(n){n.removeAttribute('contenteditable')});
+    c.querySelector('body').classList.remove('editing');
+    c.querySelector('#state').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+    try{await art.publish('<!DOCTYPE html>\n'+c.outerHTML)}
+    catch(e){
+      if(e&&e.code==='conflict')return;
+      bSave.disabled=false;
+      msg.textContent=(e&&(e.code==='not_writer'||e.code==='not_granted'))?'이 페이지는 읽기 전용이에요.':'저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+    }
+  };
+}
+async function boot(){
+  if(!window.claude||!window.claude.use)return;
+  var art=await claude.use('artifact');if(!art)return;
+  var user=await claude.use('user'),ok=false;
+  try{ok=user?((await user.canEdit())||(await user.isOwner())):false}catch(e){}
+  if(!ok)return;
+  build(art,await claude.use('assets'));
+}
+boot();
+})();
+</script></body></html>
