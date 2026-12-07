@@ -83,10 +83,154 @@ p{margin:0 0 18px}
 .note .lab{margin:0 0 8px}
 .note .disp{font-size:22px;margin-bottom:6px}
 .note p{margin:0;color:var(--mute);font-size:14.5px}
-.huge{font-size:clamp(30px,8.4vw,88px);margin-top:48px;white-space:nowrap}
+.huge{font-size:clamp(30px,8.4vw,88px);margin-top:48px;white-space:nowrap;text-align:center}
 @media(max-width:600px){.huge{white-space:normal}}
 .end{text-align:center;color:var(--mute);padding:16px 0 32px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.coff,.trk.toff{display:none!important}
+.tdel,.tadd,.cdel,.cbtn,.cadd{display:none}
+.tdel,.tadd,.cdel,.cbtn{font:700 11.5px "Space Mono","Noto Sans KR",monospace;border:1px solid var(--line);background:#000;color:var(--ink);padding:3px 10px;cursor:pointer}
+.editing .tdel,.editing .tadd,.editing .cdel{display:inline-block}
+.editing .trk{grid-template-columns:34px 1fr auto auto}
+.tctl{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}
+.editing .tctl{display:flex}
+.tadd{border-color:var(--accent);color:var(--accent)}
+.cbtn{display:inline-block;padding:8px 16px;font-size:13px;border-color:var(--accent);color:var(--accent);background:#07170d}
+.tadd:disabled,.cbtn:disabled{opacity:.4;cursor:default}
+.editing .cadd{display:block;margin-bottom:20px}
+
+.roff{display:none!important}
+.rdel{display:none;margin-left:auto;font:700 12px "Space Mono","Noto Sans KR",monospace;cursor:pointer;border:1px solid var(--line);background:#000;color:var(--ink);padding:2px 10px}
+.editing .rdel{display:inline-block}
+.radd{display:none;padding:16px 20px}
+.editing .radd{display:block}
+.rbtn{font:700 13px "Space Mono","Noto Sans KR",monospace;border:1px solid var(--accent);background:#07170d;color:var(--accent);padding:8px 16px;cursor:pointer}
+.rbtn:disabled{opacity:.4;cursor:default}
+.rpn.fold .re,.rpn.fold .radd{display:none}
+.editing .rpn.fold .re,.editing .rpn.fold .radd{display:block}
+.rtog{margin-left:auto;align-self:center;font:700 12px "Space Mono","Noto Sans KR",monospace;letter-spacing:.1em;border:1px solid var(--accent);background:#07170d;color:var(--accent);padding:6px 12px;cursor:pointer}
+.editing .rtog{display:none}
+.rn.up .rl2{top:auto;bottom:100%;margin:0 0 4px}
+.rg.dense .rn{width:10.5%}
+.rg.dense .rn.c{width:18.3%}
+.rg.dense .rl2 b{font-size:12px}
+.rg.dense .rl2 span{font-size:11px}
+
+.rwrap{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+@media(max-width:860px){.rwrap{grid-template-columns:1fr}}
+.rg{position:relative;aspect-ratio:6/5;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,#0b1c11,#030803 75%)}
+.rg svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.rr circle{fill:none;stroke:#143321;stroke-width:.25}
+.rsw{fill:rgba(0,255,0,.12);transform-origin:60px 50px;animation:rsweep 16s linear infinite}
+@keyframes rsweep{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rsw{animation:none}}
+.rn{position:absolute;transform:translate(-50%,-50%);width:12.5%;aspect-ratio:1;z-index:2}
+.rn.c{width:18.3%}
+.av{position:relative;width:100%;height:100%;border-radius:50%;background:#1f3fa8;border:2px solid #2d6b43;display:grid;place-items:center;color:#cfe0ff;font-size:10px;text-align:center}
+.rn.c .av{border:3px solid var(--accent);box-shadow:0 0 22px #00ff0066}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.av.has .phl{display:none}
+.editing .av.has{cursor:grab;touch-action:none}
+.av .imgtools{display:none;top:100%;bottom:auto;right:auto;left:50%;transform:translateX(-50%);margin:0;padding-top:6px;width:168px;max-width:none;justify-content:center;gap:4px;z-index:20}
+.av:hover .imgtools,.av:focus-within .imgtools{display:flex}
+.av .imgtools button{font-size:11px;padding:4px 7px;line-height:1.3;white-space:nowrap}
+.rl2{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:150px;text-align:center;margin-top:4px;line-height:1.35}
+.rl2 b{display:block;font:700 14px "Archivo","Noto Sans KR",sans-serif;color:var(--ink);background:#030803cc;padding:0 6px}
+.rl2 b.ac{color:var(--accent);font-size:16px}
+.rl2 span{display:block;font:700 12px "Noto Sans KR",sans-serif;color:var(--accent);background:#030803cc}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:11.5px;letter-spacing:.06em;color:var(--mute)}
+.lgi{display:inline-flex;align-items:center;gap:8px}
+.lgi i{display:inline-block;width:28px;height:0;border-top:3px solid var(--accent)}
+.sw0{border-top-width:4px!important}
+.sw1{border-top:2px solid #4f9a68!important}
+.sw2{border-top:3px dotted var(--accent)!important}
+.sw3{border-top:2px dashed #ff7a59!important}
+.sw4{border-top:2px dashed #c9d1cc!important}
+.sw5{border-top:3px solid #6fb4ff!important}
+.sw6{border-top:1px solid #6b7d72!important}
+.rpn{border:1px solid var(--line);background:var(--panel);max-height:620px;overflow:auto}
+@media(max-width:860px){.rpn{max-height:none}}
+.rph{display:flex;align-items:baseline;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.rph b{font-size:30px}
+.rhint{display:none;padding:10px 20px;color:var(--accent);font-size:11px;border-bottom:1px solid var(--line)}
+.editing .rhint{display:block}
+.re{padding:18px 20px;border-bottom:1px solid var(--line)}
+.re:last-child{border-bottom:0}
+.rh{display:flex;align-items:center;gap:10px}
+.rh b{font:800 17px "Archivo","Noto Sans KR",sans-serif;color:var(--ink)}
+.rtag{border:1px solid var(--accent);color:var(--accent);padding:0 8px;font-size:11.5px;letter-spacing:.05em}
+.editing .rtag{cursor:pointer;background:#07170d}
+.rt{font:900 20px/1.4 "Archivo","Noto Sans KR",sans-serif;color:var(--accent);margin:6px 0 2px}
+.re p{margin:0;font-size:14.5px;line-height:1.85}
+
+.sbh{display:flex;justify-content:space-between;gap:12px;margin:-6px 0 22px;color:var(--mute)}
+.sbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 22px;margin-bottom:24px}
+.sbc{outline-offset:6px}
+.sbc:not(.sealed){cursor:pointer}
+.sbc:not(.sealed):hover .vn,.sbc:not(.sealed):focus-visible .vn{transform:translateX(13%) rotate(60deg)}
+@media(prefers-reduced-motion:reduce){.vn{transition:none}}
+.sbw{position:relative;aspect-ratio:7/5}
+.sbs{position:absolute;left:0;top:0;width:72%;height:100%;z-index:1;border:1px solid #1d4a2c;background:#1f3fa8;overflow:hidden}
+.vn{position:absolute;left:30%;top:8%;height:84%;aspect-ratio:1;border-radius:50%;z-index:0;transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 3px 12px #000c;background:radial-gradient(circle closest-side,#000 0 3%,#8a8a8a 3% 3.8%,transparent 3.8%),radial-gradient(circle closest-side,transparent 0 3.8%,#001a00 3.8% 5%,var(--accent) 5% 33%,#000 33% 34.5%,transparent 34.5%),radial-gradient(circle closest-side,transparent 0 96%,#2c2c2c 96% 100%),conic-gradient(from 20deg,rgba(255,255,255,0) 0 6%,rgba(255,255,255,.24) 11%,rgba(255,255,255,0) 17% 50%,rgba(255,255,255,.24) 61%,rgba(255,255,255,0) 67%),radial-gradient(circle closest-side,transparent 0 56%,#030303 56% 58%,transparent 58% 78%,#030303 78% 80%,transparent 80%),repeating-radial-gradient(circle closest-side,#080808 0 1px,#1a1a1a 1px 2px)}
+.spn{position:absolute;left:0;top:0;bottom:0;width:17%;background:var(--accent);display:grid;place-items:center;border-left:7px solid #1b1b1b}
+.spn .sp{writing-mode:vertical-rl;font:900 14px/1 "Archivo","Noto Sans KR",sans-serif;color:#000;text-transform:uppercase;letter-spacing:.06em}
+.sbs .pic{position:absolute;left:17%;right:0;top:0;bottom:0;background:#1f3fa8;color:#cfe0ff}
+.nn{position:absolute;right:8px;bottom:8px;z-index:2;font:700 12px "Space Mono",monospace;letter-spacing:.14em;background:#05140a;color:var(--accent);border:1px solid #2b6a3a;padding:3px 9px}
+.sealed .pic{filter:grayscale(1) brightness(.45)}
+.stamp{position:absolute;left:58%;top:52%;transform:translate(-50%,-50%) rotate(-8deg);z-index:2;border:2px solid var(--accent);color:var(--accent);background:rgba(0,0,0,.45);padding:4px 14px;font:700 18px "Space Mono",monospace;letter-spacing:.2em}
+.cap{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.cl{letter-spacing:.2em}
+.ct{font:700 18px/1.4 "Archivo","Noto Sans KR",sans-serif;color:var(--ink)}
+.ca{color:var(--soft)}
+.cn{font-size:11.5px}
+.b1,.b2{display:block;height:20px;background:#12301d;margin-top:8px}
+.b1{width:60%}.b2{width:34%}
+.tl{display:none;margin-top:12px}
+.editing .tl{display:block}
+.mod{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.8);display:grid;place-items:center;padding:16px}
+.mdl{position:relative;display:grid;grid-template-columns:64px 1fr;width:min(900px,100%);min-height:min(560px,88vh);background:#07100a;border:1px solid #1d4a2c;overflow:hidden}
+.msp{background:var(--accent);color:#000;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 0}
+.msp span{writing-mode:vertical-rl;font:700 13px "Space Mono",monospace;letter-spacing:.2em}
+.msp .b{font:900 20px "Archivo","Noto Sans KR",sans-serif;letter-spacing:.04em}
+.art{position:absolute;right:0;top:0;bottom:0;width:62%;background-size:cover;background-position:center;filter:grayscale(1) brightness(.55);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.mb{position:relative;padding:34px 36px 24px;display:flex;flex-direction:column;min-height:100%}
+.mb h3{font-size:clamp(40px,7vw,60px);margin:0 0 6px}
+.mb .sub{color:var(--mute);margin:0 0 26px}
+.mt{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:10px 0;color:inherit;text-decoration:none;max-width:420px}
+.mt i{font:400 14px "Space Mono",monospace;color:var(--mute);font-style:normal}
+.mt b{display:block;font:700 22px/1.3 "Archivo","Noto Sans KR",sans-serif;color:var(--ink)}
+.mt span{color:var(--mute);font-size:15px}
+.pb{align-self:flex-start;margin-top:18px;border:2px solid var(--accent);color:var(--accent);padding:12px 18px;font:700 14px "Space Mono",monospace;letter-spacing:.2em;text-decoration:none}
+.lg{margin:auto 0 0;padding-top:36px;max-width:430px;font:400 11.5px/1.7 "Space Mono",monospace;letter-spacing:.1em;color:#4d6b57}
+.stk{position:absolute;top:30px;right:28px;background:#ffd84d;color:#000;padding:8px 18px;transform:rotate(3deg);font:900 20px/1.3 "Archivo",sans-serif;text-align:center;box-shadow:0 2px 8px #0008}
+.stk span{display:block;font:700 15px "Space Mono",monospace;letter-spacing:.14em}
+.lbl{position:absolute;top:112px;right:44px;background:#eef3ee;color:#000;padding:6px 14px;transform:rotate(-3deg);font:700 13px "Space Mono",monospace;letter-spacing:.14em}
+.bc{position:absolute;right:28px;bottom:70px;background:#eef3ee;color:#000;padding:10px 14px 4px;text-align:center;font:700 12px "Space Mono",monospace;letter-spacing:.2em}
+.bc i{display:block;height:44px;width:230px;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px,#000 4px 5px,transparent 5px 8px,#000 8px 11px,transparent 11px 12px)}
+.cls{position:absolute;right:28px;bottom:20px;background:#07100a;border:1px solid #1d4a2c;color:var(--ink);padding:10px 18px;font:700 14px "Space Mono",monospace;letter-spacing:.1em;cursor:pointer}
+@media(max-width:600px){.mdl{grid-template-columns:44px 1fr}.mb{padding:22px 18px 150px}.art{width:100%;opacity:.5}.stk{top:16px;right:12px;transform:scale(.8) rotate(3deg)}.lbl{display:none}.bc{right:12px;bottom:64px;transform:scale(.8);transform-origin:right bottom}.cls{right:12px}}
+
+.rel{position:relative;aspect-ratio:5/4;margin:8px 0 18px;border:1px solid var(--line);background:var(--panel)}
+.rel svg{position:absolute;inset:0;width:100%;height:100%}
+.rel line{stroke:var(--accent);stroke-width:1.2px;stroke-dasharray:4 4;opacity:.7}
+.nd{position:absolute;transform:translate(-50%,-50%);width:30%;min-width:112px;padding:10px 12px;background:#000;border:1px solid var(--line);text-align:center;line-height:1.4}
+.nd.c{border:2px solid var(--accent);background:#07170d}
+.nd b{display:block;font:900 15px/1.3 "Archivo","Noto Sans KR",sans-serif;color:var(--ink);text-transform:uppercase}
+.nd span{display:block;font-size:12.5px;color:var(--mute)}
+.el{position:absolute;transform:translate(-50%,-50%);background:#000;color:var(--accent);padding:1px 8px;font-size:11px;letter-spacing:.12em;white-space:nowrap}
+@media(max-width:600px){.rel{aspect-ratio:3/4}.nd{width:38%;min-width:0;padding:8px}.nd b{font-size:13px}}
+.tape{display:grid;grid-template-columns:132px 1fr;gap:22px;border:1px solid var(--line);background:var(--panel);padding:22px;align-items:start}
+.cd{width:132px;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);position:relative;background:conic-gradient(from 30deg,#050505,#1b2b21,#050505,#1b2b21,#050505)}
+.cd::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#000;border:3px solid var(--accent)}
+.tape .lab{margin:0 0 6px}
+.tt{font-size:24px;margin-bottom:6px}
+.tape .mute5{color:var(--mute);font-size:13px;margin:0 0 10px}
+.trk{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.trk i{font:400 12px "Space Mono",monospace;color:var(--accent);font-style:normal}
+.trk b{color:var(--ink)}
+.trk span{color:var(--mute);font-size:13.5px;text-align:right}
+@media(max-width:600px){.tape{grid-template-columns:1fr}.cd{width:110px}}
+
 [data-k]{white-space:pre-wrap}
 .ph{position:relative;overflow:hidden}
 .ph img{position:absolute;inset:0}
@@ -99,7 +243,9 @@ p{margin:0 0 18px}
 .ebar button.sub2{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .ebar button:disabled{opacity:.5;cursor:default}
 .ebar{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px)}
-</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head><body class="">
+.editing .ph.has{cursor:grab;touch-action:none}
+.imgtools{flex-wrap:wrap;justify-content:flex-end;max-width:94%}
+</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head><body class="" style="">
 <header class="hero wrap">
 <div class="top mono"><span class="l ac" data-k="t001">FILE 15 / ACTIVE FIELD OPERATOR</span><span class="r ac" data-k="t002">OPERATIONAL</span></div>
 <h1 class="disp xl"><span data-k="t003" style="zoom: 0.9;">HOYEON</span><span class="sq"></span><i class="gh">01</i></h1>
@@ -125,21 +271,21 @@ p{margin:0 0 18px}
 <div class="ph port" data-i="i2"><span class="phl">프로필 일러스트 자리</span></div></div>
 <div class="mini mono"><span data-k="t047">메리디안 / 인사 관리</span><span data-k="t048">4년 차 / 지휘 자격 있음</span></div>
 </section>
-<section><div class="sh"><span class="no disp">02</span><span class="lb mono ac" data-k="t049">성격 / 행동 특성</span><h2 class="disp" data-k="t050" style="zoom: 0.8;">It's hard not to upset her.</h2><span class="gn disp gh">02</span></div>
+<section><div class="sh"><span class="no disp">02</span><span class="lb mono ac" data-k="t049">성격 / 행동 특성</span><h2 class="disp" data-k="t050" style="zoom: 0.8;">IT'S HARD NOT TO UPSET HER.</h2><span class="gn disp gh">02</span></div>
 <p data-k="t051">다혈질. 거기다 성질까지 더럽다. 평소에는 매사에 무덤덤하고 말을 아끼는 편이지만, 자신의 심기를 건드리는 일이 생긴다면 몸이든 입이든 움직이고 본다. 다혈질이라 특히 메나제리 기지 내에서는 무덤덤하고 말을 아끼는 모습을 보기는 힘들다. 기본적으로 입이 험하다. 심기가 불편하면 지나가는 대원의 정강이를 군홧발로 까기도 하고, 욕을 하는 등 화풀이를 하기도 한다. 싸움 솜씨만큼은 누구도 흠잡지 못하지만, 성격에 대해서는 하나같이 혀를 내두른다. 자기도 성격이 더럽다는 건 알고있다. 그런 면모를 보이지 않는 유일한 상대는 제 친오빠.</p>
-<p data-k="t052">이런 여자도 조금의 인간성은 있다. 말로는 꺼지라거나 그냥 뒤지라는 등 험한 말을 내뱉고는 하지만 제 나름대로 챙기는 모습을 보이기도 한다. 의외로 정도 있는 편. 친해지는 건 힘들지만 친해진다면 장난도 받아주고, 자신이 장난을 치기도 하는 모습을 보여준다. 콜사인이 BOMBAY인 이유가 있다. 보통 콜사인을 특정 동물의 품종으로 하는 경우는 없지만 이 성격에 봄베이 고양이가 아니면 안 된다나 뭐라나.</p>
+<p data-k="t052">이런 여자도 조금의 인간성은 있다. 말로는 꺼지라거나 그냥 뒤지라는 등 험한 말을 내뱉고는 하지만 제 나름대로 챙기는 모습을 보이기도 한다. 의외로 정도 있는 편. 친해지는 건 힘들지만 친해진다면 장난도 받아주고, 자신이 장난을 치기도 하는 모습을 보여준다. 콜사인이 BOMBAY인 이유가 있다. 보통 콜사인을 특정 동물의 품종으로 하는 경우는 없지만 동료들 말로는 이 성격에 봄베이 고양이가 아니면 안 된다나 뭐라나.</p>
 <div class="q"><span class="lab" data-k="t053">BEHAVIORAL NOTE / 001</span><div class="qt disp" data-k="t054" style="zoom: 0.9;">“What d'you want me to do, huh? Piss off before I beat the crap out of you.”</div><div class="qt disp ac" data-k="t055" style="zoom: 0.9;">“나보고 어쩌라고. 줘패버리기 전에 꺼져.”</div></div>
 <div class="cards"><div class="card"><span class="lab" data-k="t056">01 / TRAIT</span><b data-k="t057" style="zoom: 0.8;">IT'S STRAIGHTFORWARD</b><span class="d" data-k="t058" style="">돌리는 거 없이 직설적으로 말한다. 그래도 감추는 법은 안다. </span></div><div class="card"><span class="lab" data-k="t059">02 / TRAIT</span><b data-k="t060" style="zoom: 0.8;">DO MY PART</b><span class="d" data-k="t061">욕은 실컷 해도 제 할 일은 다 한다. </span></div><div class="card"><span class="lab" data-k="t062">03 / TRAIT</span><b data-k="t063" style="zoom: 0.8;">I DON'T KNOW EITHER</b><span class="d" data-k="t064">신경 쓰는 사람에게는 무자각적으로 호의를 베풀곤 한다. </span></div></div>
 </section>
 <section><div class="sh"><span class="no disp">03</span><span class="lb mono ac" data-k="t065">전장 행동 / 전투 특성</span><h2 class="disp" data-k="t066" style="zoom: 0.8;">CLEAR.</h2><span class="gn disp gh">03</span></div>
 <div class="hl"><span class="lab" data-k="t067">전투 유형 / 돌파·선두 진입</span><div class="big disp"><span data-k="t068" style="zoom: 0.7;">IT'S EXTREME. </span><span data-k="t069"></span><span class="ac" data-k="t070" style="zoom: 0.7;">BUT IT'S ACCURATE. </span></div><span class="mono m" data-k="t071">인간 / 소총수 </span><span class="gn disp gh">03</span></div>
 <p data-k="t072">카카포가 문을 열면 그 뒤를 따라 먼저 진입해 적들을 처리한다. 위급 상황이 아닌 이상 뒤로 빠지는 법을 모르는 여자다. 가끔씩은 적과 가까이 붙어 단검을 쓰거나 맨몸으로 싸움을 하곤 한다. 과격하고 무모해 보이기도 하지만 상황 판단은 빠르며, 지는 법이 없다.</p>
-<p data-k="t073">개조, 의체 하나 없는 순도 100%의 인간으로 움직임은 누구보다 자유롭지만 다치기 쉽고, 고통도 그대로다. 하지만 임무 완수를 위해서는 위험 쯤은 감수한다. 웬만한 성인 남성 못지않은 덩치와 힘을 가지고 있으며, 그 몸과 힘을 쓰는 법은 누구보다 잘 안다. 냉혈한 같아도 동료를 버리지는 않는다.</p>
+<p data-k="t073">개조, 의체 하나 없는 순도 100%의 인간으로 움직임은 누구보다 자유롭지만 다치기 쉽고, 고통도 그대로다. 하지만 임무 완수를 위해서는 그런 위험 쯤은 감수한다. 웬만한 성인 남성 못지않은 덩치와 힘을 가지고 있으며, 그 몸과 힘을 쓰는 법은 누구보다 잘 안다. 냉혈한 같아도 동료를 버리지는 않는다.</p>
 <dl class="sp"><div class="r2"><dt data-k="t074">PRIMARY ROLE</dt><dd data-k="t075">ASSAULTER  / 돌격 </dd></div><div class="r2"><dt data-k="t076">SPECIALTY 01</dt><dd data-k="t077">ASSAULT ENTRY / 선두 진입 </dd></div><div class="r2"><dt data-k="t078">SPECIALTY 02</dt><dd data-k="t079">CLOSE QUARTERS / 근접 전투</dd></div><div class="r2"><dt data-k="t080">ENGAGEMENT</dt><dd data-k="t081">돌파 · 소탕 · 진입 확보</dd></div><div class="r2"><dt data-k="t082">RESTRAINT</dt><dd data-k="t083">인간 / 과격한 방식</dd></div></dl>
 <div class="pol"><span class="lab" data-k="t084">ENTRY POLICY / ASSAULT ENTRY</span><div class="disp" data-k="t085">WIPE THEM OUT.</div><p data-k="t086">작전마다 필요한 장비들을 챙긴다. 하지만 허리춤에서 컴뱃 나이프는 절대 빼놓지 않는다. 그외 장비에는 집착하지 않으며, 정비와 기능 점검은 꼼꼼히 한다.</p></div>
 </section>
 <section><div class="sh"><span class="no disp">04</span><span class="lb mono ac" data-k="t087">출신 / 대한민국 충청북도</span><h2 class="disp" data-k="t088" style="zoom: 0.8;">I'M BUSY WITH WORK.</h2><span class="gn disp gh">04</span></div>
-<div class="ph wide" data-i="i3"><span class="phl">배경 일러스트 자리</span></div>
+<div class="ph wide has" data-i="i3"><span class="phl">배경 일러스트 자리</span><img src="images/372a6c18babca9ddb499b3c4af069b26.png" alt=""></div>
 <p data-k="t089">어릴 때부터 머리보다는 몸 쓰는 것에 재능이 있었다. 태권도 선수를 준비하며 운동을 꾸준히 해왔다. 집안이 그렇게 유복하지는 않았지만 책임감 있는 아버지, 다정한 어머니, 자신을 끔찍이도 아끼는 오빠까지, 화목한 가정을 가지고 있었다. 그러다 17살 때 부모님이 교통사고로 사망하게 되며 오빠와 단 둘이 지내게 된다. 자신보다 6살 많은 오빠가 군대에 다녀오고 명문 대학교에 재학 중인 상황에서 돈이 물같이 빠져나가며 점점 불안감을 느끼기 시작했다. 그러다 하루 먹고 입는 것도 아까워질 지경에 이르자 입시와 선수 생활은 포기하고 본격적으로 온갖 아르바이트와 일들을 하게 된다. 물론 오빠도 악착같이 돈을 벌고 자신이 호연을 책임지려 했지만 이미 한 번 결정한 마음을 돌릴 수는 없었다.</p>
 <p data-k="t090">2045년. 온갖 일들을 악착같이 해오다 이내 메나제리에 발을 들이게 된다. 오빠는 대학교를 졸업한 지 한참이었고, 이미 대기업에서 뛰어난 실적을 내며 승승장구하고 있는 상황이었지만 그래도 부족하다 느꼈던 탓이었다. 오빠는 늘 걱정하지만 괜찮다는 말로 넘기곤 한다.</p>
 <div class="cards tp"><div class="card"><span class="lab" data-k="t091">01 / ORIGIN</span><b data-k="t092" style="zoom: 0.9;">CHUNGCHEONGBUK-DO</b></div><div class="card"><span class="lab" data-k="t093">02 / WORKER</span><b data-k="t094" style="zoom: 0.9;">HIGH SCHOOL STUDENT </b></div><div class="card"><span class="lab" data-k="t095">03 / CONTRACT</span><b data-k="t096" style="zoom: 0.9;">MENAGERIE</b></div></div>
@@ -148,25 +294,33 @@ p{margin:0 0 18px}
 <div class="li"><span class="n">01</span><div><b data-k="t099">HEAVY SMOKER</b><span class="d" data-k="t100">하루에 반갑, 스트레스를 받을 때는 한 갑도 더 태운다. 만약 보이지 않는다면 대부분 밖에서 담배를 피우고 있다. </span></div></div><div class="li"><span class="n">02</span><div><b data-k="t101">HONESTY</b><span class="d" data-k="t102">도박을 그리 즐기지는 않는다. 가끔씩 재러나 키노에게 이끌려 한두 판 심심풀이로 하지만 판돈은 거의 걸지 않는다. 심심풀이인 마당에 속임수는 쓰지 않고, 눈치와 포커페이스는 뛰어난 편. 도박보다는 인터넷 게임에 더 관심 있어한다.</span></div></div><div class="li"><span class="n">03</span><div><b data-k="t103">THE THIEF CAT</b><span class="d" data-k="t104">남들에게는 숨기지만 단 것을 좋아한다. 트레일러에 있는 서랍장에는 사탕과 초콜릿이 가득하고 주머니에도 여분을 지니고 다니곤 한다. 가끔씩 기지 내에서 봄베이가 단 걸 먹고 말랑해진 것을 봤다는 소문이 돌곤 한다.</span></div></div><div class="li"><span class="n">04</span><div><b data-k="t105">VIRGIN</b><span class="d" data-k="t106">어릴 때부터 악착같이 일하느라 연애 경험이 적다. 성관계는 한 번도 안 해봤으며, 관심도 없다. 남들이 하룻밤 상대를 찾으러 갈 때 혼자서 라디오를 듣거나 게임을 한다.</span></div></div>
 </section>
 <section><div class="sh"><span class="no disp">06</span><span class="lb mono ac" data-k="t107">개인 생활 공간 / 트레일러</span><h2 class="disp" data-k="t108" style="zoom: 0.8;">HOYEON'S TRAILER.</h2><span class="gn disp gh">06</span></div>
-<div class="ph wide" data-i="i4"><span class="phl">개인 공간 일러스트 자리</span></div>
+<div class="ph wide has" data-i="i4"><span class="phl">개인 공간 일러스트 자리</span><img src="images/9f5ad5fee2c00911b6b1d986960e173e.png" alt="" style=""></div>
 <p data-k="t109">호연의 트레일러는 깔끔하다. 정리정돈을 잘 한다기 보다는 물건이 많지 않아서 깔끔한 것에 가깝다. 옷은 옷장에, 생필품은 서랍장에. 그게 끝이다. 딱 인간다운 생활을 한다. 그래도 오빠가 보낸 소포와 편지는 고이 모셔둔다. 밤에는 대부분 트레일러에 박혀있으며, 누군가 찾아와도 문을 잘 열어주지 않는다. 상대가 포기하지 않으면 미간을 잔뜩 찌푸린 채 문을 연다.</p>
 <div class="note"><span class="lab" data-k="t110">PRIVATE SPACE / HOYEON</span><div class="disp" data-k="t111">DO NOT TOUCH.</div><p data-k="t112">문은 항상 잠겨 있다. 문을 두드려도 답은 없으며 안에 있는지 없는지 구분법은 가끔씩 들리는 라디오 소리와 침대 시트가 부스럭거리는 소리의 유무다. 문을 여러번 두드리면 열어줄 때도 있지만 한 대 맞을 각오는 해야한다.</p></div>
 </section>
+<section><div class="sh"><span class="no disp">07</span><span class="lb mono ac" data-k="n25">관계도</span><h2 class="disp" data-k="n26" style="zoom: 0.8;">RELATIONS.</h2><span class="gn disp gh">07</span></div>
+<p data-k="n27"></p>
+<div class="rwrap"><div><div class="rg"><svg viewBox="0 0 120 100" aria-hidden="true"><g class="rr"><circle cx="60" cy="50" r="12"></circle><circle cx="60" cy="50" r="24"></circle><circle cx="60" cy="50" r="36"></circle><circle cx="60" cy="50" r="48"></circle><circle cx="60" cy="50" r="60"></circle><circle cx="60" cy="50" r="72"></circle></g><path class="rsw" d="M60 50 L60 -20 A70 70 0 0 1 95 -10.6 Z"></path><g id="rl"><line x1="60" y1="38" x2="60" y2="30" stroke="#6fb4ff" stroke-width="0.38" stroke-linecap="butt"></line><polygon points="60,27.6 61.5,30.8 58.5,30.8" fill="#6fb4ff"></polygon><line x1="69.38197778961636" y1="42.5181223776952" x2="75.6366296493606" y2="37.530203962825325" stroke="#4f9a68" stroke-width="0.3" stroke-linecap="butt"></line><polygon points="77.51302520728387,36.03382843836437 75.94639916617427,39.20174302801436 74.07592976059809,36.85624858061027" fill="#4f9a68"></polygon><line x1="71.69913494618189" y1="52.67025120747577" x2="79.49855824363648" y2="54.45041867912629" stroke="#ff7a59" stroke-width="0.3" stroke-linecap="butt" stroke-dasharray="1.8 1.3"></line><polygon points="81.83838523287285,54.98446892062144 78.38483451295654,55.734793800233966 79.05239731482548,52.8100100636885" fill="#ff7a59"></polygon><line x1="65.2066048694107" y1="60.81162641482903" x2="68.67767478235116" y2="68.01937735804837" stroke="#ff7a59" stroke-width="0.3" stroke-linecap="butt" stroke-dasharray="1.8 1.3"></line><polygon points="69.7189957562333,70.18170264101418 66.97911448920348,67.94942787240278 69.68202109291073,66.6477766550501" fill="#ff7a59"></polygon><line x1="54.7933951305893" y1="60.81162641482903" x2="51.32232521764884" y2="68.01937735804837" stroke="#00ff00" stroke-width="0.4" stroke-linecap="round" stroke-dasharray="0.1 1.3"></line><polygon points="50.2810042437667,70.18170264101418 50.317978907089255,66.6477766550501 53.02088551079652,67.94942787240278" fill="#00ff00"></polygon><line x1="48.300865053818114" y1="52.67025120747577" x2="40.501441756363526" y2="54.450418679126294" stroke="#ff7a59" stroke-width="0.3" stroke-linecap="butt" stroke-dasharray="1.8 1.3"></line><polygon points="38.16161476712715,54.984468920621445 40.947602685174516,52.81001006368851 41.615165487043456,55.73479380023397" fill="#ff7a59"></polygon><line x1="50.61802221038364" y1="42.5181223776952" x2="44.36337035063941" y2="37.53020396282533" stroke="#ff7a59" stroke-width="0.3" stroke-linecap="butt" stroke-dasharray="1.8 1.3"></line><polygon points="42.48697479271613,36.033828438364374 45.92407023940193,36.85624858061028 44.053600833825726,39.20174302801437" fill="#ff7a59"></polygon></g></svg><div class="rn c" style="left:50%;top:50%"><div class="av has" data-i="i7"><span class="phl">사진</span><img src="images/da8de89e116d3e74810708d994fabeab.jpg" alt="" style=""></div><div class="rl2"><b class="ac">BOMBAY</b></div></div><div class="rn up" style="left: 50%; top: 18%;"><div class="av" data-i="i8"><span class="phl">사진</span></div><div class="rl2"><b>호윤성</b><span>오빠</span></div></div><div class="rn up" style="left: 70.8488%; top: 30.0483%;"><div class="av has" data-i="i9"><span class="phl">사진</span><img src="images/64a14bfa43b97318dec8f4bf7d353e57.jpg" alt="" style=""></div><div class="rl2"><b>KAKAPO</b><span>관계 한 줄</span></div></div><div class="rn" style="left: 75.9981%; top: 57.1207%;"><div class="av has" data-i="i10"><span class="phl">사진</span><img src="images/9d4451f8f32a402322d29a7e4ce4cef7.jpg" alt=""></div><div class="rl2"><b>SLOTH</b><span>관계 한 줄</span></div></div><div class="rn" style="left: 61.5702%; top: 78.831%;"><div class="av has" data-i="i11"><span class="phl">사진</span><img src="images/ace287b457c826efff606e9ae29e7d9d.jpg" alt=""></div><div class="rl2"><b>OCELOT</b><span>관계 한 줄</span></div></div><div class="rn" style="left: 38.4298%; top: 78.831%;"><div class="av has" data-i="i12"><span class="phl">사진</span><img src="images/75badf75f318e9c03f00c47cf055fc41.jpg" alt=""></div><div class="rl2"><b>LAMB</b><span>관계 한 줄</span></div></div><div class="rn" style="left: 24.0019%; top: 57.1207%;"><div class="av has" data-i="i13"><span class="phl">사진</span><img src="images/e31a5d148f4e664a87c4c4ea34198617.jpg" alt=""></div><div class="rl2"><b>MAGPIE</b><span>관계 한 줄</span></div></div><div class="rn up" style="left: 29.1512%; top: 30.0483%;"><div class="av has" data-i="i14"><span class="phl">사진</span><img src="images/d69f5f4635bf76b5581e160260825137.jpg" alt=""></div><div class="rl2"><b>STOAT</b><span>관계 한 줄</span></div></div><div class="rn roff" style="left:50%;top:50%"><div class="av" data-i="i15"><span class="phl">사진</span></div><div class="rl2"><b></b><span></span></div></div><div class="rn roff" style="left:50%;top:50%"><div class="av" data-i="i16"><span class="phl">사진</span></div><div class="rl2"><b></b><span></span></div></div><div class="rn roff" style="left:50%;top:50%"><div class="av" data-i="i17"><span class="phl">사진</span></div><div class="rl2"><b></b><span></span></div></div><div class="rn roff" style="left:50%;top:50%"><div class="av" data-i="i18"><span class="phl">사진</span></div><div class="rl2"><b></b><span></span></div></div><div class="rn roff" style="left:50%;top:50%"><div class="av" data-i="i19"><span class="phl">사진</span></div><div class="rl2"><b></b><span></span></div></div></div><div class="lgd mono"><span class="lgi"><i class="sw0"></i>단짝</span><span class="lgi"><i class="sw1"></i>동료</span><span class="lgi"><i class="sw2"></i>챙김</span><span class="lgi"><i class="sw3"></i>성가심</span><span class="lgi"><i class="sw4"></i>빚·거래</span><span class="lgi"><i class="sw5"></i>가족</span><span class="lgi"><i class="sw6"></i>기타</span></div></div><div class="rpn"><div class="rph"><b class="disp" data-k="r16">BOMBAY</b><small class="m" data-k="r17">호연</small></div><p class="rhint mono">관계 종류 칸(단짝, 동료 …)을 누르면 선 모양이 바뀌어요</p><div class="re" data-t="5"><div class="rh"><b data-k="r01">호윤성</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">가족</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r02">오빠</div><p data-k="r03">관계 설명을 적어주세요.</p></div><div class="re" data-t="1"><div class="rh"><b data-k="r04">KAKAPO</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">동료</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r05">관계 한 줄</div><p data-k="r06">관계 설명을 적어주세요.</p></div><div class="re" data-t="3"><div class="rh"><b data-k="r07">SLOTH</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">성가심</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r08">관계 한 줄</div><p data-k="r09">관계 설명을 적어주세요.</p></div><div class="re" data-t="3"><div class="rh"><b data-k="r10">OCELOT</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">성가심</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r11">관계 한 줄</div><p data-k="r12">관계 설명을 적어주세요.</p></div><div class="re" data-t="2"><div class="rh"><b data-k="r13">LAMB</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">챙김</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r14">관계 한 줄</div><p data-k="r15">관계 설명을 적어주세요.</p></div><div class="re" data-t="3"><div class="rh"><b data-k="r18">MAGPIE</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">성가심</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r19">관계 한 줄</div><p data-k="r20">관계 설명을 적어주세요.</p></div><div class="re" data-t="3"><div class="rh"><b data-k="r21">STOAT</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">성가심</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r22">관계 한 줄</div><p data-k="r23">관계 설명을 적어주세요.</p></div><div class="re roff" data-t="1"><div class="rh"><b data-k="r24">NAME</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">동료</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r25">관계 한 줄</div><p data-k="r26">관계 설명을 적어주세요.</p></div><div class="re roff" data-t="1"><div class="rh"><b data-k="r27">NAME</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">동료</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r28">관계 한 줄</div><p data-k="r29">관계 설명을 적어주세요.</p></div><div class="re roff" data-t="1"><div class="rh"><b data-k="r30">NAME</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">동료</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r31">관계 한 줄</div><p data-k="r32">관계 설명을 적어주세요.</p></div><div class="re roff" data-t="1"><div class="rh"><b data-k="r33">NAME</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">동료</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r34">관계 한 줄</div><p data-k="r35">관계 설명을 적어주세요.</p></div><div class="re roff" data-t="1"><div class="rh"><b data-k="r36">NAME</b><span class="rtag mono" title="편집 중에 누르면 관계 종류가 바뀌어요">동료</span><button type="button" class="rdel">삭제</button></div><div class="rt" data-k="r37">관계 한 줄</div><p data-k="r38">관계 설명을 적어주세요.</p></div><div class="radd"><button type="button" class="rbtn">+ 인물 추가 (최대 12명)</button></div></div></div>
+</section>
+<section><div class="sh"><span class="no disp">08</span><span class="lb mono ac" data-k="n28">MIXTAPE / 테마곡</span><h2 class="disp" data-k="n29" style="zoom: 0.8;">SIDE B.</h2><span class="gn disp gh">08</span></div>
+<div class="sbh mono m"><span data-k="s01">호연 테마곡 · CD를 누르면 트랙 목록이 열려요</span><span id="sbn">2 TRACKS</span></div><div class="sbg"><div class="sbc" data-n="01" tabindex="0" role="button"><div class="sbw"><div class="vn"></div><div class="sbs"><div class="spn"><span class="sp" data-k="s06">BOMBAY</span></div><div class="ph pic has" data-i="i5"><span class="phl">일러스트 자리</span><img src="images/617373f244544f967dce5562cc26cba0.png" alt="" style="transform: translate(-5.53584%, 8.30354%) scale(1.2);"></div><span class="nn">NO.01</span></div></div><div class="cap"><span class="cl mono ac">NO.01 / BOMBAY</span><b class="ct">Brake Stuff</b><span class="ca">Limp Bizkit</span><span class="cn mono m">2 TRACKS</span></div><div class="tl"><p class="mono m">트랙 목록 (편집 중에만 보여요)</p><div class="trk"><i>01</i><b data-k="s02">Brake Stuff</b><span data-k="s03">Limp Bizkit</span><button type="button" class="tdel">삭제</button></div><div class="trk"><i>02</i><b data-k="s04">Bones</b><span data-k="s05">Imagine Dragons</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>03</i><b data-k="c001">TRACK TITLE</b><span data-k="c002">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>04</i><b data-k="c003">TRACK TITLE</b><span data-k="c004">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>05</i><b data-k="c005">TRACK TITLE</b><span data-k="c006">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>06</i><b data-k="c007">TRACK TITLE</b><span data-k="c008">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>07</i><b data-k="c009">TRACK TITLE</b><span data-k="c010">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>08</i><b data-k="c011">TRACK TITLE</b><span data-k="c012">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="tctl"><button type="button" class="tadd">+ 트랙 추가</button><button type="button" class="cdel">이 CD 삭제</button></div></div></div><div class="sbc coff" data-n="02" tabindex="0" role="button"><div class="sbw"><div class="vn"></div><div class="sbs"><div class="spn"><span class="sp" data-k="c029">NAME</span></div><div class="ph pic" data-i="i6"><span class="phl">일러스트 자리</span></div><span class="nn">NO.02</span></div></div><div class="cap"><span class="cl mono ac"></span><b class="ct"></b><span class="ca"></span><span class="cn mono m"></span></div><div class="tl"><p class="mono m">트랙 목록 (편집 중에만 보여요)</p><div class="trk"><i>01</i><b data-k="c013">TRACK TITLE</b><span data-k="c014">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk"><i>02</i><b data-k="c015">TRACK TITLE</b><span data-k="c016">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>03</i><b data-k="c017">TRACK TITLE</b><span data-k="c018">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>04</i><b data-k="c019">TRACK TITLE</b><span data-k="c020">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>05</i><b data-k="c021">TRACK TITLE</b><span data-k="c022">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>06</i><b data-k="c023">TRACK TITLE</b><span data-k="c024">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>07</i><b data-k="c025">TRACK TITLE</b><span data-k="c026">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>08</i><b data-k="c027">TRACK TITLE</b><span data-k="c028">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="tctl"><button type="button" class="tadd">+ 트랙 추가</button><button type="button" class="cdel">이 CD 삭제</button></div></div></div><div class="sbc coff" data-n="03" tabindex="0" role="button"><div class="sbw"><div class="vn"></div><div class="sbs"><div class="spn"><span class="sp" data-k="c046">NAME</span></div><div class="ph pic" data-i="i20"><span class="phl">일러스트 자리</span></div><span class="nn">NO.03</span></div></div><div class="cap"><span class="cl mono ac"></span><b class="ct"></b><span class="ca"></span><span class="cn mono m"></span></div><div class="tl"><p class="mono m">트랙 목록 (편집 중에만 보여요)</p><div class="trk"><i>01</i><b data-k="c030">TRACK TITLE</b><span data-k="c031">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk"><i>02</i><b data-k="c032">TRACK TITLE</b><span data-k="c033">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>03</i><b data-k="c034">TRACK TITLE</b><span data-k="c035">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>04</i><b data-k="c036">TRACK TITLE</b><span data-k="c037">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>05</i><b data-k="c038">TRACK TITLE</b><span data-k="c039">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>06</i><b data-k="c040">TRACK TITLE</b><span data-k="c041">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>07</i><b data-k="c042">TRACK TITLE</b><span data-k="c043">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>08</i><b data-k="c044">TRACK TITLE</b><span data-k="c045">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="tctl"><button type="button" class="tadd">+ 트랙 추가</button><button type="button" class="cdel">이 CD 삭제</button></div></div></div><div class="sbc coff" data-n="04" tabindex="0" role="button"><div class="sbw"><div class="vn"></div><div class="sbs"><div class="spn"><span class="sp" data-k="c063">NAME</span></div><div class="ph pic" data-i="i21"><span class="phl">일러스트 자리</span></div><span class="nn">NO.04</span></div></div><div class="cap"><span class="cl mono ac"></span><b class="ct"></b><span class="ca"></span><span class="cn mono m"></span></div><div class="tl"><p class="mono m">트랙 목록 (편집 중에만 보여요)</p><div class="trk"><i>01</i><b data-k="c047">TRACK TITLE</b><span data-k="c048">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk"><i>02</i><b data-k="c049">TRACK TITLE</b><span data-k="c050">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>03</i><b data-k="c051">TRACK TITLE</b><span data-k="c052">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>04</i><b data-k="c053">TRACK TITLE</b><span data-k="c054">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>05</i><b data-k="c055">TRACK TITLE</b><span data-k="c056">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>06</i><b data-k="c057">TRACK TITLE</b><span data-k="c058">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>07</i><b data-k="c059">TRACK TITLE</b><span data-k="c060">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>08</i><b data-k="c061">TRACK TITLE</b><span data-k="c062">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="tctl"><button type="button" class="tadd">+ 트랙 추가</button><button type="button" class="cdel">이 CD 삭제</button></div></div></div><div class="sbc coff" data-n="05" tabindex="0" role="button"><div class="sbw"><div class="vn"></div><div class="sbs"><div class="spn"><span class="sp" data-k="c080">NAME</span></div><div class="ph pic" data-i="i22"><span class="phl">일러스트 자리</span></div><span class="nn">NO.05</span></div></div><div class="cap"><span class="cl mono ac"></span><b class="ct"></b><span class="ca"></span><span class="cn mono m"></span></div><div class="tl"><p class="mono m">트랙 목록 (편집 중에만 보여요)</p><div class="trk"><i>01</i><b data-k="c064">TRACK TITLE</b><span data-k="c065">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk"><i>02</i><b data-k="c066">TRACK TITLE</b><span data-k="c067">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>03</i><b data-k="c068">TRACK TITLE</b><span data-k="c069">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>04</i><b data-k="c070">TRACK TITLE</b><span data-k="c071">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>05</i><b data-k="c072">TRACK TITLE</b><span data-k="c073">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>06</i><b data-k="c074">TRACK TITLE</b><span data-k="c075">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>07</i><b data-k="c076">TRACK TITLE</b><span data-k="c077">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>08</i><b data-k="c078">TRACK TITLE</b><span data-k="c079">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="tctl"><button type="button" class="tadd">+ 트랙 추가</button><button type="button" class="cdel">이 CD 삭제</button></div></div></div><div class="sbc coff" data-n="06" tabindex="0" role="button"><div class="sbw"><div class="vn"></div><div class="sbs"><div class="spn"><span class="sp" data-k="c097">NAME</span></div><div class="ph pic" data-i="i23"><span class="phl">일러스트 자리</span></div><span class="nn">NO.06</span></div></div><div class="cap"><span class="cl mono ac"></span><b class="ct"></b><span class="ca"></span><span class="cn mono m"></span></div><div class="tl"><p class="mono m">트랙 목록 (편집 중에만 보여요)</p><div class="trk"><i>01</i><b data-k="c081">TRACK TITLE</b><span data-k="c082">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk"><i>02</i><b data-k="c083">TRACK TITLE</b><span data-k="c084">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>03</i><b data-k="c085">TRACK TITLE</b><span data-k="c086">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>04</i><b data-k="c087">TRACK TITLE</b><span data-k="c088">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>05</i><b data-k="c089">TRACK TITLE</b><span data-k="c090">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>06</i><b data-k="c091">TRACK TITLE</b><span data-k="c092">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>07</i><b data-k="c093">TRACK TITLE</b><span data-k="c094">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>08</i><b data-k="c095">TRACK TITLE</b><span data-k="c096">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="tctl"><button type="button" class="tadd">+ 트랙 추가</button><button type="button" class="cdel">이 CD 삭제</button></div></div></div><div class="sbc coff" data-n="07" tabindex="0" role="button"><div class="sbw"><div class="vn"></div><div class="sbs"><div class="spn"><span class="sp" data-k="c114">NAME</span></div><div class="ph pic" data-i="i24"><span class="phl">일러스트 자리</span></div><span class="nn">NO.07</span></div></div><div class="cap"><span class="cl mono ac"></span><b class="ct"></b><span class="ca"></span><span class="cn mono m"></span></div><div class="tl"><p class="mono m">트랙 목록 (편집 중에만 보여요)</p><div class="trk"><i>01</i><b data-k="c098">TRACK TITLE</b><span data-k="c099">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk"><i>02</i><b data-k="c100">TRACK TITLE</b><span data-k="c101">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>03</i><b data-k="c102">TRACK TITLE</b><span data-k="c103">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>04</i><b data-k="c104">TRACK TITLE</b><span data-k="c105">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>05</i><b data-k="c106">TRACK TITLE</b><span data-k="c107">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>06</i><b data-k="c108">TRACK TITLE</b><span data-k="c109">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>07</i><b data-k="c110">TRACK TITLE</b><span data-k="c111">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>08</i><b data-k="c112">TRACK TITLE</b><span data-k="c113">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="tctl"><button type="button" class="tadd">+ 트랙 추가</button><button type="button" class="cdel">이 CD 삭제</button></div></div></div><div class="sbc coff" data-n="08" tabindex="0" role="button"><div class="sbw"><div class="vn"></div><div class="sbs"><div class="spn"><span class="sp" data-k="c131">NAME</span></div><div class="ph pic" data-i="i25"><span class="phl">일러스트 자리</span></div><span class="nn">NO.08</span></div></div><div class="cap"><span class="cl mono ac"></span><b class="ct"></b><span class="ca"></span><span class="cn mono m"></span></div><div class="tl"><p class="mono m">트랙 목록 (편집 중에만 보여요)</p><div class="trk"><i>01</i><b data-k="c115">TRACK TITLE</b><span data-k="c116">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk"><i>02</i><b data-k="c117">TRACK TITLE</b><span data-k="c118">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>03</i><b data-k="c119">TRACK TITLE</b><span data-k="c120">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>04</i><b data-k="c121">TRACK TITLE</b><span data-k="c122">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>05</i><b data-k="c123">TRACK TITLE</b><span data-k="c124">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>06</i><b data-k="c125">TRACK TITLE</b><span data-k="c126">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>07</i><b data-k="c127">TRACK TITLE</b><span data-k="c128">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="trk toff"><i>08</i><b data-k="c129">TRACK TITLE</b><span data-k="c130">ARTIST</span><button type="button" class="tdel">삭제</button></div><div class="tctl"><button type="button" class="tadd">+ 트랙 추가</button><button type="button" class="cdel">이 CD 삭제</button></div></div></div></div>
+<div class="cadd"><button type="button" class="cbtn">+ CD 추가 (최대 8장)</button></div></section>
 <div class="disp huge"><span data-k="t113" style="zoom: 0.5;">SHUT THE FUCK UP,</span> <span class="ac" data-k="t114" style="zoom: 0.5;">EVERYONE.</span></div>
 <div class="end mono" data-k="t115">호연 / BOMBAY / 기록 종료</div>
 </main>
-<script id="state" type="application/json">{"t":{"t001":"FILE 15 / ACTIVE FIELD OPERATOR","t002":"OPERATIONAL","t003":"HOYEON","t004":"BOMBAY","t005":"RIFLEMAN / ASSAULT ENTRY","t006":"GOOD SKILLS.","t007":" BAD ATTITUDE.","t008":"대한민국 충청북도 출신 /  메나제리 4년 차","t009":"01 / 요원 정보","t010":"MENAGERIE // 2049","t011":"FIELD","t012":"OPERATOR.","t013":"인사 분류 / 현역 계약 요원","t014":"기본 소개 / 001","t015":"호연","t016":"/ BOMBAY","t017":"메나제리 4년차 돌격수. 늘 과묵하고 무뚝뚝하지만 화를 낼 때는 참지 않는다. 작전 때는 늘 먼저 나서는 편.","t018":"신상 정보 / 002","t019":"이름","t020":"호연 (Ho Yeon)","t021":"국적","t022":"대한민국","t023":"성별","t024":"여성","t025":"나이","t026":"33세","t027":"생일","t028":"9월 14일","t029":"혈액형","t030":"A형","t031":"신장","t032":"183cm","t033":"종족","t034":"인간","t035":"소속 및 임무 / 003","t036":"소속","t037":"메나제리","t038":"콜사인","t039":"BOMBAY","t040":"직책","t041":"소총수 / 돌파·선두 진입","t042":"전문","t043":"근접 돌격 / 육탄전","t044":"출신","t045":"충청북도, 대한민국","t046":"활동 중 / 인간","t047":"메리디안 / 인사 관리","t048":"4년 차 / 지휘 자격 있음","t049":"성격 / 행동 특성","t050":"It's hard not to upset her.","t051":"다혈질. 거기다 성질까지 더럽다. 평소에는 매사에 무덤덤하고 말을 아끼는 편이지만, 자신의 심기를 건드리는 일이 생긴다면 몸이든 입이든 움직이고 본다. 다혈질이라 특히 메나제리 기지 내에서는 무덤덤하고 말을 아끼는 모습을 보기는 힘들다. 기본적으로 입이 험하다. 심기가 불편하면 지나가는 대원의 정강이를 군홧발로 까기도 하고, 욕을 하는 등 화풀이를 하기도 한다. 싸움 솜씨만큼은 누구도 흠잡지 못하지만, 성격에 대해서는 하나같이 혀를 내두른다. 자기도 성격이 더럽다는 건 알고있다. 그런 면모를 보이지 않는 유일한 상대는 제 친오빠.","t052":"이런 여자도 조금의 인간성은 있다. 말로는 꺼지라거나 그냥 뒤지라는 등 험한 말을 내뱉고는 하지만 제 나름대로 챙기는 모습을 보이기도 한다. 의외로 정도 있는 편. 친해지는 건 힘들지만 친해진다면 장난도 받아주고, 자신이 장난을 치기도 하는 모습을 보여준다. 콜사인이 BOMBAY인 이유가 있다. 보통 콜사인을 특정 동물의 품종으로 하는 경우는 없지만 이 성격에 봄베이 고양이가 아니면 안 된다나 뭐라나.","t053":"BEHAVIORAL NOTE / 001","t054":"“What d'you want me to do, huh? Piss off before I beat the crap out of you.”","t055":"“나보고 어쩌라고. 줘패버리기 전에 꺼져.”","t056":"01 / TRAIT","t057":"IT'S STRAIGHTFORWARD","t058":"돌리는 거 없이 직설적으로 말한다. 그래도 감추는 법은 안다. ","t059":"02 / TRAIT","t060":"DO MY PART","t061":"욕은 실컷 해도 제 할 일은 다 한다. ","t062":"03 / TRAIT","t063":"I DON'T KNOW EITHER","t064":"신경 쓰는 사람에게는 무자각적으로 호의를 베풀곤 한다. ","t065":"전장 행동 / 전투 특성","t066":"CLEAR.","t067":"전투 유형 / 돌파·선두 진입","t068":"IT'S EXTREME. ","t069":"","t070":"BUT IT'S ACCURATE. ","t071":"인간 / 소총수 ","t072":"카카포가 문을 열면 그 뒤를 따라 먼저 진입해 적들을 처리한다. 위급 상황이 아닌 이상 뒤로 빠지는 법을 모르는 여자다. 가끔씩은 적과 가까이 붙어 단검을 쓰거나 맨몸으로 싸움을 하곤 한다. 과격하고 무모해 보이기도 하지만 상황 판단은 빠르며, 지는 법이 없다.","t073":"개조, 의체 하나 없는 순도 100%의 인간으로 움직임은 누구보다 자유롭지만 다치기 쉽고, 고통도 그대로다. 하지만 임무 완수를 위해서는 위험 쯤은 감수한다. 웬만한 성인 남성 못지않은 덩치와 힘을 가지고 있으며, 그 몸과 힘을 쓰는 법은 누구보다 잘 안다. 냉혈한 같아도 동료를 버리지는 않는다.","t074":"PRIMARY ROLE","t075":"ASSAULTER  / 돌격 ","t076":"SPECIALTY 01","t077":"ASSAULT ENTRY / 선두 진입 ","t078":"SPECIALTY 02","t079":"CLOSE QUARTERS / 근접 전투","t080":"ENGAGEMENT","t081":"돌파 · 소탕 · 진입 확보","t082":"RESTRAINT","t083":"인간 / 과격한 방식","t084":"ENTRY POLICY / ASSAULT ENTRY","t085":"WIPE THEM OUT.","t086":"작전마다 필요한 장비들을 챙긴다. 하지만 허리춤에서 컴뱃 나이프는 절대 빼놓지 않는다. 그외 장비에는 집착하지 않으며, 정비와 기능 점검은 꼼꼼히 한다.","t087":"출신 / 대한민국 충청북도","t088":"I'M BUSY WITH WORK.","t089":"어릴 때부터 머리보다는 몸 쓰는 것에 재능이 있었다. 태권도 선수를 준비하며 운동을 꾸준히 해왔다. 집안이 그렇게 유복하지는 않았지만 책임감 있는 아버지, 다정한 어머니, 자신을 끔찍이도 아끼는 오빠까지, 화목한 가정을 가지고 있었다. 그러다 17살 때 부모님이 교통사고로 사망하게 되며 오빠와 단 둘이 지내게 된다. 자신보다 6살 많은 오빠가 군대에 다녀오고 명문 대학교에 재학 중인 상황에서 돈이 물같이 빠져나가며 점점 불안감을 느끼기 시작했다. 그러다 하루 먹고 입는 것도 아까워질 지경에 이르자 입시와 선수 생활은 포기하고 본격적으로 온갖 아르바이트와 일들을 하게 된다. 물론 오빠도 악착같이 돈을 벌고 자신이 호연을 책임지려 했지만 이미 한 번 결정한 마음을 돌릴 수는 없었다.","t090":"2045년. 온갖 일들을 악착같이 해오다 이내 메나제리에 발을 들이게 된다. 오빠는 대학교를 졸업한 지 한참이었고, 이미 대기업에서 뛰어난 실적을 내며 승승장구하고 있는 상황이었지만 그래도 부족하다 느꼈던 탓이었다. 오빠는 늘 걱정하지만 괜찮다는 말로 넘기곤 한다.","t091":"01 / ORIGIN","t092":"CHUNGCHEONGBUK-DO","t093":"02 / WORKER","t094":"HIGH SCHOOL STUDENT ","t095":"03 / CONTRACT","t096":"MENAGERIE","t097":"기지 생활 / 개인 습관","t098":"MUST NOT TOUCH IT CARELESSLY.","t099":"HEAVY SMOKER","t100":"하루에 반갑, 스트레스를 받을 때는 한 갑도 더 태운다. 만약 보이지 않는다면 대부분 밖에서 담배를 피우고 있다. ","t101":"HONESTY","t102":"도박을 그리 즐기지는 않는다. 가끔씩 재러나 키노에게 이끌려 한두 판 심심풀이로 하지만 판돈은 거의 걸지 않는다. 심심풀이인 마당에 속임수는 쓰지 않고, 눈치와 포커페이스는 뛰어난 편. 도박보다는 인터넷 게임에 더 관심 있어한다.","t103":"THE THIEF CAT","t104":"남들에게는 숨기지만 단 것을 좋아한다. 트레일러에 있는 서랍장에는 사탕과 초콜릿이 가득하고 주머니에도 여분을 지니고 다니곤 한다. 가끔씩 기지 내에서 봄베이가 단 걸 먹고 말랑해진 것을 봤다는 소문이 돌곤 한다.","t105":"VIRGIN","t106":"어릴 때부터 악착같이 일하느라 연애 경험이 적다. 성관계는 한 번도 안 해봤으며, 관심도 없다. 남들이 하룻밤 상대를 찾으러 갈 때 혼자서 라디오를 듣거나 게임을 한다.","t107":"개인 생활 공간 / 트레일러","t108":"HOYEON'S TRAILER.","t109":"호연의 트레일러는 깔끔하다. 정리정돈을 잘 한다기 보다는 물건이 많지 않아서 깔끔한 것에 가깝다. 옷은 옷장에, 생필품은 서랍장에. 그게 끝이다. 딱 인간다운 생활을 한다. 그래도 오빠가 보낸 소포와 편지는 고이 모셔둔다. 밤에는 대부분 트레일러에 박혀있으며, 누군가 찾아와도 문을 잘 열어주지 않는다. 상대가 포기하지 않으면 미간을 잔뜩 찌푸린 채 문을 연다.","t110":"PRIVATE SPACE / HOYEON","t111":"DO NOT TOUCH.","t112":"문은 항상 잠겨 있다. 문을 두드려도 답은 없으며 안에 있는지 없는지 구분법은 가끔씩 들리는 라디오 소리와 침대 시트가 부스럭거리는 소리의 유무다. 문을 여러번 두드리면 열어줄 때도 있지만 한 대 맞을 각오는 해야한다.","t113":"SHUT THE FUCK UP,","t114":"EVERYONE.","t115":"호연 / BOMBAY / 기록 종료"},"i":{},"z":{"t003":0.9,"t011":0.9,"t012":0.9,"t054":0.9,"t055":0.9,"t057":0.8,"t060":0.8,"t063":0.8,"t068":0.7,"t070":0.7,"t092":0.9,"t094":0.9,"t096":0.9,"t098":0.8,"t114":0.5,"t113":0.5,"t088":0.8,"t066":0.8,"t050":0.8,"t108":0.8}}</script>
+<script id="state" type="application/json">{"t":{"t001":"FILE 15 / ACTIVE FIELD OPERATOR","t002":"OPERATIONAL","t003":"HOYEON","t004":"BOMBAY","t005":"RIFLEMAN / ASSAULT ENTRY","t006":"GOOD SKILLS.","t007":" BAD ATTITUDE.","t008":"대한민국 충청북도 출신 /  메나제리 4년 차","t009":"01 / 요원 정보","t010":"MENAGERIE // 2049","t011":"FIELD","t012":"OPERATOR.","t013":"인사 분류 / 현역 계약 요원","t014":"기본 소개 / 001","t015":"호연","t016":"/ BOMBAY","t017":"메나제리 4년차 돌격수. 늘 과묵하고 무뚝뚝하지만 화를 낼 때는 참지 않는다. 작전 때는 늘 먼저 나서는 편.","t018":"신상 정보 / 002","t019":"이름","t020":"호연 (Ho Yeon)","t021":"국적","t022":"대한민국","t023":"성별","t024":"여성","t025":"나이","t026":"33세","t027":"생일","t028":"9월 14일","t029":"혈액형","t030":"A형","t031":"신장","t032":"183cm","t033":"종족","t034":"인간","t035":"소속 및 임무 / 003","t036":"소속","t037":"메나제리","t038":"콜사인","t039":"BOMBAY","t040":"직책","t041":"소총수 / 돌파·선두 진입","t042":"전문","t043":"근접 돌격 / 육탄전","t044":"출신","t045":"충청북도, 대한민국","t046":"활동 중 / 인간","t047":"메리디안 / 인사 관리","t048":"4년 차 / 지휘 자격 있음","t049":"성격 / 행동 특성","t050":"IT'S HARD NOT TO UPSET HER.","t051":"다혈질. 거기다 성질까지 더럽다. 평소에는 매사에 무덤덤하고 말을 아끼는 편이지만, 자신의 심기를 건드리는 일이 생긴다면 몸이든 입이든 움직이고 본다. 다혈질이라 특히 메나제리 기지 내에서는 무덤덤하고 말을 아끼는 모습을 보기는 힘들다. 기본적으로 입이 험하다. 심기가 불편하면 지나가는 대원의 정강이를 군홧발로 까기도 하고, 욕을 하는 등 화풀이를 하기도 한다. 싸움 솜씨만큼은 누구도 흠잡지 못하지만, 성격에 대해서는 하나같이 혀를 내두른다. 자기도 성격이 더럽다는 건 알고있다. 그런 면모를 보이지 않는 유일한 상대는 제 친오빠.","t052":"이런 여자도 조금의 인간성은 있다. 말로는 꺼지라거나 그냥 뒤지라는 등 험한 말을 내뱉고는 하지만 제 나름대로 챙기는 모습을 보이기도 한다. 의외로 정도 있는 편. 친해지는 건 힘들지만 친해진다면 장난도 받아주고, 자신이 장난을 치기도 하는 모습을 보여준다. 콜사인이 BOMBAY인 이유가 있다. 보통 콜사인을 특정 동물의 품종으로 하는 경우는 없지만 동료들 말로는 이 성격에 봄베이 고양이가 아니면 안 된다나 뭐라나.","t053":"BEHAVIORAL NOTE / 001","t054":"“What d'you want me to do, huh? Piss off before I beat the crap out of you.”","t055":"“나보고 어쩌라고. 줘패버리기 전에 꺼져.”","t056":"01 / TRAIT","t057":"IT'S STRAIGHTFORWARD","t058":"돌리는 거 없이 직설적으로 말한다. 그래도 감추는 법은 안다. ","t059":"02 / TRAIT","t060":"DO MY PART","t061":"욕은 실컷 해도 제 할 일은 다 한다. ","t062":"03 / TRAIT","t063":"I DON'T KNOW EITHER","t064":"신경 쓰는 사람에게는 무자각적으로 호의를 베풀곤 한다. ","t065":"전장 행동 / 전투 특성","t066":"CLEAR.","t067":"전투 유형 / 돌파·선두 진입","t068":"IT'S EXTREME. ","t069":"","t070":"BUT IT'S ACCURATE. ","t071":"인간 / 소총수 ","t072":"카카포가 문을 열면 그 뒤를 따라 먼저 진입해 적들을 처리한다. 위급 상황이 아닌 이상 뒤로 빠지는 법을 모르는 여자다. 가끔씩은 적과 가까이 붙어 단검을 쓰거나 맨몸으로 싸움을 하곤 한다. 과격하고 무모해 보이기도 하지만 상황 판단은 빠르며, 지는 법이 없다.","t073":"개조, 의체 하나 없는 순도 100%의 인간으로 움직임은 누구보다 자유롭지만 다치기 쉽고, 고통도 그대로다. 하지만 임무 완수를 위해서는 그런 위험 쯤은 감수한다. 웬만한 성인 남성 못지않은 덩치와 힘을 가지고 있으며, 그 몸과 힘을 쓰는 법은 누구보다 잘 안다. 냉혈한 같아도 동료를 버리지는 않는다.","t074":"PRIMARY ROLE","t075":"ASSAULTER  / 돌격 ","t076":"SPECIALTY 01","t077":"ASSAULT ENTRY / 선두 진입 ","t078":"SPECIALTY 02","t079":"CLOSE QUARTERS / 근접 전투","t080":"ENGAGEMENT","t081":"돌파 · 소탕 · 진입 확보","t082":"RESTRAINT","t083":"인간 / 과격한 방식","t084":"ENTRY POLICY / ASSAULT ENTRY","t085":"WIPE THEM OUT.","t086":"작전마다 필요한 장비들을 챙긴다. 하지만 허리춤에서 컴뱃 나이프는 절대 빼놓지 않는다. 그외 장비에는 집착하지 않으며, 정비와 기능 점검은 꼼꼼히 한다.","t087":"출신 / 대한민국 충청북도","t088":"I'M BUSY WITH WORK.","t089":"어릴 때부터 머리보다는 몸 쓰는 것에 재능이 있었다. 태권도 선수를 준비하며 운동을 꾸준히 해왔다. 집안이 그렇게 유복하지는 않았지만 책임감 있는 아버지, 다정한 어머니, 자신을 끔찍이도 아끼는 오빠까지, 화목한 가정을 가지고 있었다. 그러다 17살 때 부모님이 교통사고로 사망하게 되며 오빠와 단 둘이 지내게 된다. 자신보다 6살 많은 오빠가 군대에 다녀오고 명문 대학교에 재학 중인 상황에서 돈이 물같이 빠져나가며 점점 불안감을 느끼기 시작했다. 그러다 하루 먹고 입는 것도 아까워질 지경에 이르자 입시와 선수 생활은 포기하고 본격적으로 온갖 아르바이트와 일들을 하게 된다. 물론 오빠도 악착같이 돈을 벌고 자신이 호연을 책임지려 했지만 이미 한 번 결정한 마음을 돌릴 수는 없었다.","t090":"2045년. 온갖 일들을 악착같이 해오다 이내 메나제리에 발을 들이게 된다. 오빠는 대학교를 졸업한 지 한참이었고, 이미 대기업에서 뛰어난 실적을 내며 승승장구하고 있는 상황이었지만 그래도 부족하다 느꼈던 탓이었다. 오빠는 늘 걱정하지만 괜찮다는 말로 넘기곤 한다.","t091":"01 / ORIGIN","t092":"CHUNGCHEONGBUK-DO","t093":"02 / WORKER","t094":"HIGH SCHOOL STUDENT ","t095":"03 / CONTRACT","t096":"MENAGERIE","t097":"기지 생활 / 개인 습관","t098":"MUST NOT TOUCH IT CARELESSLY.","t099":"HEAVY SMOKER","t100":"하루에 반갑, 스트레스를 받을 때는 한 갑도 더 태운다. 만약 보이지 않는다면 대부분 밖에서 담배를 피우고 있다. ","t101":"HONESTY","t102":"도박을 그리 즐기지는 않는다. 가끔씩 재러나 키노에게 이끌려 한두 판 심심풀이로 하지만 판돈은 거의 걸지 않는다. 심심풀이인 마당에 속임수는 쓰지 않고, 눈치와 포커페이스는 뛰어난 편. 도박보다는 인터넷 게임에 더 관심 있어한다.","t103":"THE THIEF CAT","t104":"남들에게는 숨기지만 단 것을 좋아한다. 트레일러에 있는 서랍장에는 사탕과 초콜릿이 가득하고 주머니에도 여분을 지니고 다니곤 한다. 가끔씩 기지 내에서 봄베이가 단 걸 먹고 말랑해진 것을 봤다는 소문이 돌곤 한다.","t105":"VIRGIN","t106":"어릴 때부터 악착같이 일하느라 연애 경험이 적다. 성관계는 한 번도 안 해봤으며, 관심도 없다. 남들이 하룻밤 상대를 찾으러 갈 때 혼자서 라디오를 듣거나 게임을 한다.","t107":"개인 생활 공간 / 트레일러","t108":"HOYEON'S TRAILER.","t109":"호연의 트레일러는 깔끔하다. 정리정돈을 잘 한다기 보다는 물건이 많지 않아서 깔끔한 것에 가깝다. 옷은 옷장에, 생필품은 서랍장에. 그게 끝이다. 딱 인간다운 생활을 한다. 그래도 오빠가 보낸 소포와 편지는 고이 모셔둔다. 밤에는 대부분 트레일러에 박혀있으며, 누군가 찾아와도 문을 잘 열어주지 않는다. 상대가 포기하지 않으면 미간을 잔뜩 찌푸린 채 문을 연다.","t110":"PRIVATE SPACE / HOYEON","t111":"DO NOT TOUCH.","t112":"문은 항상 잠겨 있다. 문을 두드려도 답은 없으며 안에 있는지 없는지 구분법은 가끔씩 들리는 라디오 소리와 침대 시트가 부스럭거리는 소리의 유무다. 문을 여러번 두드리면 열어줄 때도 있지만 한 대 맞을 각오는 해야한다.","t113":"SHUT THE FUCK UP,","t114":"EVERYONE.","t115":"호연 / BOMBAY / 기록 종료","n25":"관계도","n26":"RELATIONS.","n27":"","n01":"호연","n02":"BOMBAY","n03":"호윤성","n04":"오빠 / 39세","n05":"RELATION","n06":"NAME","n07":"관계 설명","n08":"RELATION","n09":"NAME","n10":"관계 설명","n11":"RELATION","n12":"NAME","n13":"관계 설명","n14":"RELATION","n28":"MIXTAPE / 테마곡","n29":"SIDE B.","s01":"호연 테마곡 · CD를 누르면 트랙 목록이 열려요","s06":"BOMBAY","s02":"Brake Stuff","s03":"Limp Bizkit","s04":"Bones","s05":"Imagine Dragons","s07":"NAME","r16":"BOMBAY","r17":"호연","r01":"호윤성","r02":"오빠","r03":"관계 설명을 적어주세요.","r04":"KAKAPO","r05":"관계 한 줄","r06":"관계 설명을 적어주세요.","r07":"SLOTH","r08":"관계 한 줄","r09":"관계 설명을 적어주세요.","r10":"OCELOT","r11":"관계 한 줄","r12":"관계 설명을 적어주세요.","r13":"LAMB","r14":"관계 한 줄","r15":"관계 설명을 적어주세요.","r18":"MAGPIE","r19":"관계 한 줄","r20":"관계 설명을 적어주세요.","r21":"STOAT","r22":"관계 한 줄","r23":"관계 설명을 적어주세요.","r24":"NAME","r25":"관계 한 줄","r26":"관계 설명을 적어주세요.","r27":"NAME","r28":"관계 한 줄","r29":"관계 설명을 적어주세요.","r30":"NAME","r31":"관계 한 줄","r32":"관계 설명을 적어주세요.","r33":"NAME","r34":"관계 한 줄","r35":"관계 설명을 적어주세요.","r36":"NAME","r37":"관계 한 줄","r38":"관계 설명을 적어주세요."},"i":{"i3":"images/372a6c18babca9ddb499b3c4af069b26.png","i4":"images/9f5ad5fee2c00911b6b1d986960e173e.png","i5":"images/617373f244544f967dce5562cc26cba0.png","i7":"images/da8de89e116d3e74810708d994fabeab.jpg","i9":"images/64a14bfa43b97318dec8f4bf7d353e57.jpg","i11":"images/ace287b457c826efff606e9ae29e7d9d.jpg","i14":"images/d69f5f4635bf76b5581e160260825137.jpg","i10":"images/9d4451f8f32a402322d29a7e4ce4cef7.jpg","i12":"images/75badf75f318e9c03f00c47cf055fc41.jpg","i13":"images/e31a5d148f4e664a87c4c4ea34198617.jpg"},"z":{"t003":0.9,"t011":0.9,"t012":0.9,"t054":0.9,"t055":0.9,"t057":0.8,"t060":0.8,"t063":0.8,"t068":0.7,"t070":0.7,"t092":0.9,"t094":0.9,"t096":0.9,"t098":0.8,"t114":0.5,"t113":0.5,"t088":0.8,"t066":0.8,"t050":0.8,"t108":0.8,"n29":0.8,"n26":0.8},"f":{"i5":{"z":1.2,"x":-5.535837260405047,"y":8.303543870893737}}}</script>
 <script>
 (function(){
 var el=document.getElementById('state'),S={};
 try{S=JSON.parse(el.textContent)||{}}catch(e){}
-S.t=S.t||{};S.i=S.i||{};S.z=S.z||{};
-function okUrl(u){return typeof u==='string'&&(u.indexOf('/_blob/')===0||u.indexOf('https://')===0)}
+S.t=S.t||{};S.i=S.i||{};S.z=S.z||{};S.f=S.f||{};window.__S=S;
+function okUrl(u){return typeof u==='string'&&(u.indexOf('images/')===0||u.indexOf('/_blob/')===0||u.indexOf('https://')===0)}
 function mark(e){if(e.tagName==='DD')e.classList.toggle('e',e.textContent.trim()==='미입력')}
+function fit(im,key){var f=S.f[key];im.style.transform=f?'translate('+f.x+'%,'+f.y+'%) scale('+f.z+')':''}
 function setImg(box,url){
   var old=box.querySelector('img');if(old)old.remove();
   var has=okUrl(url);box.classList.toggle('has',has);
-  if(has){var im=document.createElement('img');im.src=url;im.alt='';box.appendChild(im)}
+  if(has){var im=document.createElement('img');im.src=url;im.alt='';box.appendChild(im);fit(im,box.dataset.i)}
 }
 document.querySelectorAll('[data-k]').forEach(function(e){var v=S.t[e.dataset.k];if(typeof v==='string')e.textContent=v;mark(e);var z=S.z[e.dataset.k];if(typeof z==='number'&&z>0.4&&z<4)e.style.zoom=z});
 document.querySelectorAll('[data-i]').forEach(function(b){setImg(b,S.i[b.dataset.i])});
@@ -218,11 +372,23 @@ function build(art,assets){
       var pick=btn(box.classList.contains('has')?'이미지 변경':'이미지 올리기'),del=btn('삭제');
       pick.onclick=function(){pickFile(async function(f){
         msg.textContent='이미지 올리는 중…';
-        try{var r=await assets.upload(f);S.i[box.dataset.i]=r.url;setImg(box,r.url);pick.textContent='이미지 변경';msg.textContent='글을 눌러 바로 수정하세요'}
+        try{var r=await assets.upload(f);S.i[box.dataset.i]=r.url;delete S.f[box.dataset.i];setImg(box,r.url);pick.textContent='이미지 변경';msg.textContent='글을 눌러 바로 수정하세요'}
         catch(e){msg.textContent='이미지를 올리지 못했어요.'}
       })};
-      del.onclick=function(){delete S.i[box.dataset.i];setImg(box,null);pick.textContent='이미지 올리기'};
-      w.append(pick,del);box.appendChild(w);
+      del.onclick=function(){delete S.i[box.dataset.i];delete S.f[box.dataset.i];setImg(box,null);pick.textContent='이미지 올리기'};
+      var zo=btn('축소'),zi=btn('확대'),zr=btn('맞춤');
+      function adj(dz){var key=box.dataset.i,im=box.querySelector('img');if(!im)return;var f=S.f[key]||{z:1,x:0,y:0};f.z=dz===0?1:Math.min(4,Math.max(0.5,Math.round((f.z+dz)*100)/100));if(f.z===1&&dz===0){f.x=0;f.y=0}if(f.z===1&&!f.x&&!f.y)delete S.f[key];else S.f[key]=f;fit(im,key);msg.textContent='이미지 '+Math.round(f.z*100)+'% · 끌어서 위치 이동'}
+      zo.onclick=function(){adj(-0.1)};zi.onclick=function(){adj(0.1)};zr.onclick=function(){adj(0)};
+      box.addEventListener('pointerdown',function(e){
+        if(!document.body.classList.contains('editing')||e.target.closest('.imgtools'))return;
+        var im=box.querySelector('img');if(!im)return;
+        var key=box.dataset.i,f=S.f[key]||{z:1,x:0,y:0},r=box.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=f.x,oy=f.y;
+        box.setPointerCapture(e.pointerId);
+        function mv(ev){f.x=Math.max(-100,Math.min(100,ox+(ev.clientX-sx)/r.width*100));f.y=Math.max(-100,Math.min(100,oy+(ev.clientY-sy)/r.height*100));S.f[key]=f;fit(im,key)}
+        function up(){box.removeEventListener('pointermove',mv);box.removeEventListener('pointerup',up)}
+        box.addEventListener('pointermove',mv);box.addEventListener('pointerup',up);
+      });
+      w.append(pick,del,zo,zi,zr);box.appendChild(w);
     });
     bEdit.hidden=true;bSave.hidden=bCancel.hidden=bMinus.hidden=bPlus.hidden=bReset.hidden=false;msg.textContent='글을 눌러 바로 수정하세요';
   };
@@ -253,4 +419,176 @@ async function boot(){
 }
 boot();
 })();
-</script></body></html>
+</script><script>
+(function(){
+function q(e,x){return e.querySelector(x)}
+function el(t,c,x){var d=document.createElement(t);if(c)d.className=c;if(x!==undefined)d.textContent=x;return d}
+function tracks(c){return [].map.call(c.querySelectorAll('.trk:not(.toff)'),function(r){return{t:q(r,'b').textContent.trim(),a:q(r,'span').textContent.trim()}}).filter(function(x){return x.t})}
+function yt(x){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(x.t+' '+x.a)}
+function sync(){
+  var all=0;
+  document.querySelectorAll('.sbc:not(.coff)').forEach(function(c){
+    var nm=q(c,'.sp').textContent.trim();
+    q(c,'.cl').textContent='NO.'+c.dataset.n+' / '+nm.toUpperCase();
+    if(c.classList.contains('sealed'))return;
+    var tr=tracks(c);all+=tr.length;
+    q(c,'.ct').textContent=tr[0]?tr[0].t:'';q(c,'.ca').textContent=tr[0]?tr[0].a:'';q(c,'.cn').textContent=tr.length+' TRACKS';
+  });
+  var s=document.getElementById('sbn');if(s)s.textContent=all+' TRACKS';
+}
+var last=null;
+function close(m){m.remove();document.body.style.overflow='';if(last)last.focus()}
+function open(c){
+  var nm=q(c,'.sp').textContent.trim().toUpperCase(),tr=tracks(c),n=c.dataset.n;last=c;
+  var m=el('div','mod');m.setAttribute('data-ui','');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',nm);
+  var d=el('div','mdl'),sp=el('div','msp');sp.append(el('span','','MNG-SB-'+n),el('span','b',nm));
+  var art=el('div','art'),im=q(c,'.pic img');
+  if(im)art.style.backgroundImage='url("'+String(im.getAttribute('src')).replace(/["\\]/g,'')+'")';
+  var b=el('div','mb'),h=el('h3','disp');h.append(nm,el('span','ac','.'));
+  b.append(h,el('p','mono sub','SIDE B · '+tr.length+' TRACKS'));
+  tr.forEach(function(x,i){
+    var a=el('a','mt');a.href=yt(x);a.target='_blank';a.rel='noopener noreferrer';
+    var w=el('div');w.append(el('b','',x.t),el('span','',x.a));
+    a.append(el('i','',(i<9?'0':'')+(i+1)+'.'),w);b.append(a);
+  });
+  if(tr[0]){var pb=el('a','pb','▶ PLAY SIDE B');pb.href=yt(tr[0]);pb.target='_blank';pb.rel='noopener noreferrer';b.append(pb)}
+  b.append(el('p','lg','℗ & © 2049 MERIDIAN SOLUTIONS. FOR PERSONNEL LISTENING ONLY.'));
+  var stk=el('div','stk','NO.'+n);stk.append(el('span','',tr.length+' TRACKS'));
+  var code=nm.replace(/[^A-Z]/g,'').slice(0,3)||'000',bc=el('div','bc');bc.append(el('i'),document.createTextNode('4780 '+code));
+  var x=el('button','cls','CLOSE ×');x.type='button';x.onclick=function(){close(m)};
+  d.append(sp,art,b,stk,el('div','lbl','ISSUED · BASE STORE'),bc,x);m.append(d);
+  m.addEventListener('click',function(e){if(e.target===m)close(m)});
+  m.addEventListener('keydown',function(e){if(e.key==='Escape')close(m)});
+  document.body.append(m);document.body.style.overflow='hidden';x.focus();
+}
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.sbc'))sync()});
+document.addEventListener('click',function(e){
+  if(document.body.classList.contains('editing'))return;
+  var c=e.target.closest&&e.target.closest('.sbc');
+  if(c&&!c.classList.contains('sealed'))open(c);
+});
+document.addEventListener('keydown',function(e){
+  var c=e.target.classList&&e.target.classList.contains('sbc')?e.target:null;
+  if(c&&(e.key==='Enter'||e.key===' ')&&!c.classList.contains('sealed')&&!document.body.classList.contains('editing')){e.preventDefault();open(c)}
+});
+sync();
+})();
+</script>
+<script>
+(function(){
+var T=['단짝','동료','챙김','성가심','빚·거래','가족','기타'];
+var CO=['#00ff00','#4f9a68','#00ff00','#ff7a59','#c9d1cc','#6fb4ff','#6b7d72'];
+var DA=['','','0.1 1.3','1.8 1.3','2.4 1.5','',''];
+var WD=[0.5,0.3,0.4,0.3,0.28,0.38,0.18],NS='http://www.w3.org/2000/svg';
+function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function pos(n,i){
+  var a=-Math.PI/2+2*Math.PI*i/n,R=32;
+  if(n>8){R=(i%2?37:22)}
+  return[60+R*Math.cos(a),50+R*Math.sin(a)];
+}
+function sync(){
+  var g=document.getElementById('rl');if(!g)return;
+  g.textContent='';
+  var nodes=document.querySelectorAll('.rn:not(.c)'),ents=document.querySelectorAll('.re'),rg=document.querySelector('.rg');
+  var hn=document.querySelector('.rph b'),cb=document.querySelector('.rn.c .rl2 b');
+  if(cb&&hn)cb.textContent=hn.textContent.trim();
+  var vis=[].filter.call(ents,function(e){return!e.classList.contains('roff')}),n=vis.length;
+  rg.classList.toggle('dense',n>8);
+  var ab=document.querySelector('.rbtn');if(ab)ab.disabled=n>=ents.length;
+  var e0d=n>8?8.4:9.6;
+  ents.forEach(function(re,idx){
+    var nd=nodes[idx];if(!nd)return;
+    var off=re.classList.contains('roff');nd.classList.toggle('roff',off);
+    var t=(+re.dataset.t||0)%T.length;
+    re.querySelector('.rtag').textContent=T[t];
+    if(off)return;
+    var vi=vis.indexOf(re),p=pos(n,vi);
+    nd.style.left=(p[0]/1.2)+'%';nd.style.top=p[1]+'%';nd.classList.toggle('up',p[1]<46&&p[1]>17);var pl=nd.querySelector('.phl');if(pl)pl.textContent='사진';
+    nd.querySelector('.rl2 b').textContent=re.querySelector('.rh b').textContent.trim();
+    nd.querySelector('.rl2 span').textContent=re.querySelector('.rt').textContent.trim();
+    var dx=p[0]-60,dy=p[1]-50,L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L;
+    var x1=60+ux*12,y1=50+uy*12,x2=60+ux*(L-e0d),y2=50+uy*(L-e0d);
+    var ln=mk('line',{x1:x1,y1:y1,x2:x2-ux*2.4,y2:y2-uy*2.4,stroke:CO[t],'stroke-width':WD[t],'stroke-linecap':t===2?'round':'butt'});
+    if(DA[t])ln.setAttribute('stroke-dasharray',DA[t]);
+    g.append(ln);
+    var px=-uy,py=ux;
+    g.append(mk('polygon',{points:x2+','+y2+' '+(x2-ux*3.2+px*1.5)+','+(y2-uy*3.2+py*1.5)+' '+(x2-ux*3.2-px*1.5)+','+(y2-uy*3.2-py*1.5),fill:CO[t]}));
+  });
+}
+function reset(re){
+  var idx=[].indexOf.call(document.querySelectorAll('.re'),re),nd=document.querySelectorAll('.rn:not(.c)')[idx];
+  re.querySelector('.rh b').textContent='NAME';re.querySelector('.rt').textContent='관계 한 줄';re.querySelector('p').textContent='관계 설명을 적어주세요.';re.dataset.t='1';
+  if(!nd)return;
+  var av=nd.querySelector('.av'),im=av.querySelector('img');if(im)im.remove();
+  av.classList.remove('has');
+  if(window.__S){delete window.__S.i[av.dataset.i];delete window.__S.f[av.dataset.i]}
+}
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.rwrap'))sync()});
+document.addEventListener('click',function(e){
+  if(!document.body.classList.contains('editing'))return;
+  var t=e.target.closest&&e.target.closest('.rtag,.rdel,.rbtn');if(!t)return;
+  if(t.classList.contains('rtag')){var re=t.closest('.re');re.dataset.t=((+re.dataset.t||0)+1)%T.length}
+  else if(t.classList.contains('rdel')){var r2=t.closest('.re');reset(r2);r2.classList.add('roff')}
+  else{var off=document.querySelector('.re.roff');if(!off)return;off.classList.remove('roff');sync();var b=off.querySelector('.rh b');if(b)b.focus();return}
+  sync();
+});
+sync();
+})();
+</script>
+<script>
+(function(){
+var pn=document.querySelector('.rpn'),hd=document.querySelector('.rph');
+if(!pn||!hd)return;
+var b=document.createElement('button');b.type='button';b.className='rtog';b.setAttribute('data-ui','');
+function lab(){var f=pn.classList.contains('fold');b.textContent=f?'펼치기 +':'접기 −';b.setAttribute('aria-expanded',String(!f))}
+b.onclick=function(){pn.classList.toggle('fold');lab()};
+hd.append(b);
+pn.classList.toggle('fold',!!(window.matchMedia&&matchMedia('(max-width:860px)').matches));
+lab();
+})();
+</script>
+<script>
+(function(){
+function ed(){return document.body.classList.contains('editing')}
+function cards(){return[].slice.call(document.querySelectorAll('.sbc'))}
+function vis(){return cards().filter(function(c){return!c.classList.contains('coff')})}
+function p2(i){return('0'+i).slice(-2)}
+function refresh(){
+  vis().forEach(function(c,i){
+    c.dataset.n=p2(i+1);var nn=c.querySelector('.nn');if(nn)nn.textContent='NO.'+p2(i+1);
+    [].filter.call(c.querySelectorAll('.trk'),function(r){return!r.classList.contains('toff')}).forEach(function(r,j){var ii=r.querySelector('i');if(ii)ii.textContent=p2(j+1)});
+    var ta=c.querySelector('.tadd');if(ta)ta.disabled=!c.querySelector('.trk.toff');
+  });
+  var cb=document.querySelector('.cbtn');if(cb)cb.disabled=!document.querySelector('.sbc.coff');
+  var any=vis()[0]||cards()[0];if(any)any.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function rowReset(r){r.querySelector('b').textContent='TRACK TITLE';r.querySelector('span').textContent='ARTIST'}
+document.addEventListener('click',function(e){
+  if(!ed())return;
+  var t=e.target.closest&&e.target.closest('.tadd,.tdel,.cdel,.cbtn');if(!t)return;
+  var c=t.closest('.sbc');
+  if(t.classList.contains('cbtn')){
+    var h=document.querySelector('.sbc.coff');if(!h)return;
+    h.classList.remove('coff');refresh();var sp=h.querySelector('.sp');if(sp)sp.focus();return;
+  }
+  if(t.classList.contains('tadd')){
+    var r=c.querySelector('.trk.toff');if(!r)return;
+    r.classList.remove('toff');refresh();var b=r.querySelector('b');if(b)b.focus();return;
+  }
+  if(t.classList.contains('tdel')){
+    var row=t.closest('.trk');rowReset(row);row.classList.add('toff');
+    c.querySelector('.tl').insertBefore(row,c.querySelector('.tctl'));refresh();return;
+  }
+  if(t.classList.contains('cdel')){
+    c.querySelector('.sp').textContent='NAME';
+    [].forEach.call(c.querySelectorAll('.trk'),function(r,i){rowReset(r);r.classList.toggle('toff',i>1)});
+    var av=c.querySelector('.pic'),im=av&&av.querySelector('img');
+    if(im)im.remove();
+    if(av){av.classList.remove('has');if(window.__S){delete window.__S.i[av.dataset.i];delete window.__S.f[av.dataset.i]}}
+    c.classList.add('coff');document.querySelector('.sbg').appendChild(c);refresh();
+  }
+});
+refresh();
+})();
+</script>
+</body></html>
